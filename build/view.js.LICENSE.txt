@@ -1,0 +1,3 @@
+//! min/max scale factors user koto ta zoom korte parbe aer na parbe
+
+//!image ke rotation kora
