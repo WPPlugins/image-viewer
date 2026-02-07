@@ -16,8 +16,8 @@ if( !class_exists( 'bpivbAdminMenu' ) ) {
     public function bpivb_AdminMenu_Create() {
           add_submenu_page(
             'edit.php?post_type=bpivb',
-            __('Help - bPlugins', 'b-pricing-table'),
-            __('Help And Demo', 'b-pricing-table'),
+            __('Help - bPlugins', 'image-viewer'),
+            __('Help And Demo', 'image-viewer'),
             'manage_options',
             'Image_viewer_block',
             [$this, 'renderDashboardPage']

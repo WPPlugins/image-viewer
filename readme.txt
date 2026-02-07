@@ -1,10 +1,10 @@
 ===  All In One Image Viewer Block - Gutenberg block to create image viewer with hyperlink ===
-Contributors: abuhayat, bplugins, tomorbplugins
+Contributors: abuhayat, bplugins, tomorbplugins, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, image viewer, zoom, magnify, gutenbergblock
 Requires at least: 5.0+
 Tested up to: 6.9
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -13,7 +13,7 @@ A Gutenberg block to display images with zoom, magnify, map, pan viewer, compari
 
 == Description ==
 
-All In One Image Viewer Block is a customizable WordPress plugin that includes zoom, pan, map, zoom pan viewer, viewport, comparison slider, aspect ratio, masking, transform, and magnify options for a more immersive image viewing experience.
+All In One Image Viewer Block is a customizable WordPress plugin that includes zoom, pan, map, zoom pan viewer, viewport,comparison slider, aspect ratio, masking, transform and magnify options for a more immersive image viewing experience.
 
 **[Demos](https://bplugins.com/products/image-viewer/)** | **[Documentation](https://bplugins.com/docs/image-viewer)**
 
@@ -39,7 +39,7 @@ All In One Image Viewer Block is a customizable WordPress plugin that includes z
 - **Lightweight & Performance Optimized**: Clean and optimized code ensures fast loading and smooth interaction.
 
 
-###  Pro Features
+###  Pro Version Features
 
 - **8 Premium Viewer Styles**:  Choose from 8 professionally designed styles for modern and visually appealing image presentation.
 
@@ -178,6 +178,9 @@ Yes, you can change block settings from the Gutenberg block editor's right sideb
 
 You can use unlimited times as you want.
 
+= Does this block require any coding knowledge? =
+
+No, this block is beginner-friendly and does not require any coding knowledge to use.
 
 == Screenshots ==
 
@@ -205,6 +208,9 @@ You can use unlimited times as you want.
 
 == Changelog ==
 
+= 1.0.3 - 29 January, 2026 =
+* Added New 8 Premium Image Viewer Styles.
+
 = 1.0.2 - 17 April, 2025 =
 * Added default image.
 
@@ -216,6 +222,9 @@ You can use unlimited times as you want.
 
 
 == Upgrade Notice ==
+
+= 1.0.3 - 29 January, 2026 =
+* Added New 8 Premium Image Viewer Styles.
 
 = 1.0.2 - 17 April, 2025 =
 * Added default image.
