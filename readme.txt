@@ -1,10 +1,10 @@
 ===  All In One Image Viewer Block - Gutenberg block to create image viewer with hyperlink ===
-Contributors: abuhayat, bplugins, tomorbplugins, freemius
+Contributors: abuhayat, bplugins, tomorbplugins 
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, image viewer, zoom, magnify, gutenbergblock
 Requires at least: 5.0+
 Tested up to: 6.9
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -182,6 +182,7 @@ You can use unlimited times as you want.
 
 No, this block is beginner-friendly and does not require any coding knowledge to use.
 
+
 == Screenshots ==
 
 1. Zoom Preview
@@ -207,6 +208,12 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 
 == Changelog ==
+
+= 1.0.4 – 23 February 2026
+* Fixed the scroll wheel issue.
+* Fixed the image cropping issue.
+* Duplicate styles of hotspot annotation styles have been removed.
+
 
 = 1.0.3 - 29 January, 2026 =
 * Added New 8 Premium Image Viewer Styles.

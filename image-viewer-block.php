@@ -59,10 +59,52 @@ if (! class_exists('bpivbBlock')) {
                         $body = wp_remote_retrieve_body($response);
                         $type = wp_remote_retrieve_header($response, 'content-type');
 
-                        header('Content-Type: ' . $type);
-                        echo $body;
-                        exit;
+                        //jekno akta method use kore kaj kore pari
+                        //?method 1 Directly send headers and output (bypassing WP_REST_Response) - not recommended but works for binary data
+                        // header('Content-Type: ' . $type);
+                        // echo $body;
+                        // exit;
+
+                        //?method 2 rest_pre_serve_request filter use kore response send korteci
+                        add_filter('rest_pre_serve_request', function ($served, $result, $request, $server) use ($body, $type) {
+
+                            // WordPress way to send headers (no direct header())
+                            $server->send_headers([
+                                'Content-Type'  => $type,
+                                'Cache-Control' => 'max-age=3600',
+                                'Content-Length'=> strlen($body),
+                            ]);
+
+                            echo $body;
+                            return true;
+
+                        }, 10, 4);
+
+                        return new WP_REST_Response(null, 200);
+
+
+                       //?method 3 WP_REST_Response use kore response send korteci but without JSON encoding, direct binary data output korteci
+                        // $http_code = wp_remote_retrieve_response_code($response);
+                        // Return raw binary response
+                        // $rest_response = new WP_REST_Response(null, $http_code);
+                        // $rest_response->set_headers([
+                        //     'Content-Type' => $type,
+                        //     'Content-Length' => strlen($body),
+                        //     'Cache-Control' => 'max-age=3600',
+                        // ]);
+
+                        // // Use filter to output binary data without JSON encoding
+                        // add_filter('rest_pre_serve_request', function ($served, $status, $response) use ($body) {
+                        //     if (!empty($body)) {
+                        //         echo $body;
+                        //         return true;
+                        //     }
+                        //     return $served;
+                        // }, 10, 3);
+
+                        // return $rest_response;
                     },
+
                 ]);
             });
 
@@ -84,8 +126,7 @@ if (! class_exists('bpivbBlock')) {
         }
 
         //edit.js aer moddhe bpivbIsPremium  ta niye jasci
-        // / bpivb-image-viewer-directory  ta block.json aer name ta akne Frontend Script a bcbIsPremium  jabe
-
+        // bpivb-image-viewer-directory  ta block.json aer name ta akne Frontend Script a bcbIsPremium  jabe
         public function bpivbEnqueueBlockEditorAssets()
         {
             wp_add_inline_script('bpivb-image-viewer-directory-editor-script',
@@ -99,18 +140,21 @@ if (! class_exists('bpivbBlock')) {
                     'nonce' => wp_create_nonce('wp_rest'),
                 ]
             );
-
         }
 
         public function bpivbFrontendScript()
         {
-            $data = [
-                'isPremium' => function_exists('ctrbIsPremium') ? ctrbIsPremium() : false,
-                'hasPro' => defined('CTRB_HAS_PRO') ? CTRB_HAS_PRO : false,
-                'version' => defined('CTRB_VERSION') ? CTRB_VERSION : '',
-            ];
+            //!deltet hobe ata
+            // $data = [
+            //     'isPremium' => function_exists('ctrbIsPremium') ? ctrbIsPremium() : false,
+            //     'hasPro' => defined('CTRB_HAS_PRO') ? CTRB_HAS_PRO : false,
+            //     'version' => defined('CTRB_VERSION') ? CTRB_VERSION : '',
+            // ];
+
             wp_add_inline_script('bpivb-image-viewer-directory-view-script',
             'const bpivbPipecheck =  ' . wp_json_encode(bpivbIsPremium()) . ';', 'before');
+
+          //Pano style  aer jonno  root url and nonce sent korteci function>pano component  BPIVB_REST  ata
              wp_localize_script('bpivb-image-viewer-directory-view-script', 'BPIVB_REST',
                 [
                     'root'  => esc_url_raw(rest_url()),
@@ -118,6 +162,8 @@ if (! class_exists('bpivbBlock')) {
                 ]
             );
         }
+
+
     }
 
     new bpivbBlock();

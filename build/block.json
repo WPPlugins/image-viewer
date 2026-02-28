@@ -658,7 +658,9 @@
     "panzoom",
     "magnify",
     "three",
-    "panoramajs"
+    "panoramajs",
+    "wp-api",
+    "wp-util"
   ],
   "editorStyle": [
     "file:./index.css",

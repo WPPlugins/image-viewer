@@ -12,6 +12,7 @@ if( !class_exists( 'bpivbAdminMenu' ) ) {
 			add_action( 'admin_menu', [ $this, 'bpivb_AdminMenu_Create' ] );
 		}
 
+
     //admin menu and submenu create function
     public function bpivb_AdminMenu_Create() {
           add_submenu_page(
@@ -31,11 +32,14 @@ if( !class_exists( 'bpivbAdminMenu' ) ) {
                  'isPremium' => bpivbIsPremium(),
                  'hasPro'    => BPIVB_HAS_PRO,
                  'adminUrl'  => admin_url(),
-                 'upgradeUrl' => !bpivbIsPremium() && function_exists('fs_get_upgrade_url') ? fs_get_upgrade_url() : ''
-                  ] ) ); ?>'>
+                 'licenseActiveNonce' => wp_create_nonce( 'bPlLicenseActivation' ),
+                 'upgradeUrl' =>!bpivbIsPremium() && function_exists('fs_get_upgrade_url') ? fs_get_upgrade_url() : '',
+                  ] ) ); ?>' >
         </div>
 		<?php
 		}
+
+
   }
   new bpivbAdminMenu();
 }
