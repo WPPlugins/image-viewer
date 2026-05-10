@@ -1,10 +1,10 @@
 ===  All In One Image Viewer Block - Gutenberg block to create image viewer with hyperlink ===
-Contributors: abuhayat, bplugins, tomorbplugins 
+Contributors: abuhayat, bplugins, tomorbplugins
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, image viewer, zoom, magnify, gutenbergblock
 Requires at least: 5.0+
 Tested up to: 6.9
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -13,7 +13,7 @@ A Gutenberg block to display images with zoom, magnify, map, pan viewer, compari
 
 == Description ==
 
-All In One Image Viewer Block is a customizable WordPress plugin that includes zoom, pan, map, zoom pan viewer, viewport,comparison slider, aspect ratio, masking, transform and magnify options for a more immersive image viewing experience.
+All In One Image Viewer Block is a customizable WordPress plugin that includes zoom, pan, map, zoom pan viewer, viewport, comparison slider, aspect ratio, masking, transform and magnify options for a more immersive image viewing experience.
 
 **[Demos](https://bplugins.com/products/image-viewer/)** | **[Documentation](https://bplugins.com/docs/image-viewer)**
 
@@ -30,7 +30,7 @@ All In One Image Viewer Block is a customizable WordPress plugin that includes z
 
 - **Rotation Viewer**: Rotate images smoothly with options to: Set custom width and height, Enable or disable auto-rotation, Control auto-rotate speed, Hide or show rotation controls.
 
-- **Responsive & Touch Friendly** : Works smoothly on desktop, tablet, and mobile devices, including touch gestures.
+- **Responsive & Touch Friendly**: Works smoothly on desktop, tablet, and mobile devices, including touch gestures.
 
 - **Unlimited Usage**: Use the Image Viewer block unlimited times across posts and pages.
 
@@ -68,7 +68,7 @@ All In One Image Viewer Block is a customizable WordPress plugin that includes z
 
 
 
-## The Best All In One Image Viewer Plugin For WordPress Is Here ★★★★★ ##
+## The Best All In One Image Viewer Plugin For WordPress Is Here ★★★★ ##
 
 All In One Image Viewer is a versatile WordPress plugin that provides an intuitive and user-friendly interface for viewing images. With various customization options and features, including zooming, panning, and fullscreen mode, it offers a seamless and immersive image viewing experience for your website visitors.
 
@@ -209,7 +209,10 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 == Changelog ==
 
-= 1.0.4 – 23 February 2026
+= 1.0.5 – 4 March 2026 =
+* Added hotspot annotation size and text elements.
+
+= 1.0.4 – 23 February 2026 =
 * Fixed the scroll wheel issue.
 * Fixed the image cropping issue.
 * Duplicate styles of hotspot annotation styles have been removed.

@@ -353,6 +353,8 @@
             "left": "0px"
           }
         },
+        "hotspotAnnotationsSize": "40px",
+        "hotspotAnnotationsTextSize": "18px",
         "hotspotTooltip": {
           "bgolor": "white",
           "arrowColor": "white",

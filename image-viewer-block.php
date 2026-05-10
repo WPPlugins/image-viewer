@@ -144,17 +144,10 @@ if (! class_exists('bpivbBlock')) {
 
         public function bpivbFrontendScript()
         {
-            //!deltet hobe ata
-            // $data = [
-            //     'isPremium' => function_exists('ctrbIsPremium') ? ctrbIsPremium() : false,
-            //     'hasPro' => defined('CTRB_HAS_PRO') ? CTRB_HAS_PRO : false,
-            //     'version' => defined('CTRB_VERSION') ? CTRB_VERSION : '',
-            // ];
-
             wp_add_inline_script('bpivb-image-viewer-directory-view-script',
             'const bpivbPipecheck =  ' . wp_json_encode(bpivbIsPremium()) . ';', 'before');
 
-          //Pano style  aer jonno  root url and nonce sent korteci function>pano component  BPIVB_REST  ata
+            //Pano style  aer jonno  root url and nonce sent korteci function>pano component  BPIVB_REST  ata
              wp_localize_script('bpivb-image-viewer-directory-view-script', 'BPIVB_REST',
                 [
                     'root'  => esc_url_raw(rest_url()),
