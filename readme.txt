@@ -1,10 +1,10 @@
-===  All In One Image Viewer Block - Gutenberg block to create image viewer with hyperlink ===
-Contributors: abuhayat, bplugins, tomorbplugins
+===  All In One Image Viewer -Interactive Viewer with Hyperlinks ===
+Contributors: abuhayat, bplugins, tomorbplugins, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, image viewer, zoom, magnify, gutenbergblock
 Requires at least: 5.0+
 Tested up to: 6.9
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -13,9 +13,9 @@ A Gutenberg block to display images with zoom, magnify, map, pan viewer, compari
 
 == Description ==
 
-All In One Image Viewer Block is a customizable WordPress plugin that includes zoom, pan, map, zoom pan viewer, viewport, comparison slider, aspect ratio, masking, transform and magnify options for a more immersive image viewing experience.
+All In One Image Viewer Block is a customizable WordPress plugin that includes zoom, pan, map, zoom pan viewer, viewport,comparison slider, aspect ratio, masking, transform and magnify options for a more immersive image viewing experience.
 
-**[Demos](https://bplugins.com/products/image-viewer/)** | **[Documentation](https://bplugins.com/docs/image-viewer)**
+**[Image Viewer](https://bplugins.com/products/image-viewer/)** | [**Pricing**](https://bplugins.com/products/image-viewer/pricing/) | **[Documentation](https://bplugins.com/docs/image-viewer)  | [**Support**](https://bplugins.com/support/)**
 
 
 ### Key Features – Free Version
@@ -30,7 +30,7 @@ All In One Image Viewer Block is a customizable WordPress plugin that includes z
 
 - **Rotation Viewer**: Rotate images smoothly with options to: Set custom width and height, Enable or disable auto-rotation, Control auto-rotate speed, Hide or show rotation controls.
 
-- **Responsive & Touch Friendly**: Works smoothly on desktop, tablet, and mobile devices, including touch gestures.
+- **Responsive & Touch Friendly** : Works smoothly on desktop, tablet, and mobile devices, including touch gestures.
 
 - **Unlimited Usage**: Use the Image Viewer block unlimited times across posts and pages.
 
@@ -68,7 +68,7 @@ All In One Image Viewer Block is a customizable WordPress plugin that includes z
 
 
 
-## The Best All In One Image Viewer Plugin For WordPress Is Here ★★★★ ##
+## The Best All In One Image Viewer Plugin For WordPress Is Here ★★★★★ ##
 
 All In One Image Viewer is a versatile WordPress plugin that provides an intuitive and user-friendly interface for viewing images. With various customization options and features, including zooming, panning, and fullscreen mode, it offers a seamless and immersive image viewing experience for your website visitors.
 
@@ -139,9 +139,33 @@ See the features that make Image-viewer the **Best All In One Image Viewer for W
 
 * For installation help click on Installation Tab
 
-= Feedback =
-- Liked that plugin? Hate it? Want a new feature? [Send me some feedback](https://wordpress.org/support/plugin/click-to-copy/ 'Send feedback')
 
+
+== External Services ==
+
+This plugin connects to the following external services from the admin dashboard:
+
+= bPlugins API =
+
+* **Service URL:** [https://api.bplugins.com](https://api.bplugins.com)
+* **Purpose:** The plugin's admin dashboard fetches product comparison data and pricing information to display relevant upgrade options and feature details.
+* **Data Sent:** Only the plugin slug is transmitted; no personal or site data is collected.
+* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
+* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
+
+= WordPress.org Plugins API =
+
+* **Service URL:** [https://api.wordpress.org/plugins/info/1.2/](https://api.wordpress.org/plugins/info/1.2/)
+* **Purpose:** The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
+* **Data Sent:** Plugin slugs and author name; no personal or site data is collected.
+* **Terms of Service:** [https://wordpress.org/about/tos/](https://wordpress.org/about/tos/)
+* **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
+
+== Third-Party Libraries ==
+* **Source / GitHub:** https://github.com/bPlugins/bpl-tools
+* **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
+* **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
+* **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
 
 == Installation ==
 
@@ -209,6 +233,11 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 == Changelog ==
 
+= 1.0.6 – 18 May 2026 =
+* Updated shortcode UI for better usability.
+* Removed block preview and added Theme Switcher.
+* Improved Pro Modal UI design and interaction.
+
 = 1.0.5 – 4 March 2026 =
 * Added hotspot annotation size and text elements.
 
@@ -232,6 +261,19 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 
 == Upgrade Notice ==
+
+= 1.0.6 – 18 May 2026 =
+* Updated shortcode UI for better usability.
+* Removed block preview and added Theme Switcher.
+* Improved Pro Modal UI design and interaction.
+
+= 1.0.5 – 4 March 2026 =
+* Added hotspot annotation size and text elements.
+
+= 1.0.4 – 23 February 2026 =
+* Fixed the scroll wheel issue.
+* Fixed the image cropping issue.
+* Duplicate styles of hotspot annotation styles have been removed.
 
 = 1.0.3 - 29 January, 2026 =
 * Added New 8 Premium Image Viewer Styles.

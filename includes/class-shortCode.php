@@ -33,6 +33,7 @@ if ( !class_exists( 'bpivbShortcode' ) ) {
 					'add_new_item'	    => __( 'Add New Image viewer', 'image-viewer' ),
 					'edit_item'		      => __( 'Edit Image viewer', 'image-viewer' ),
 					'new_item'		      => __( 'New Image viewer', 'image-viewer' ),
+					'all_items'          => __('All Image Viewer', 'image-viewer'),
 					'view_item'		      => __( 'View Image viewer', 'image-viewer' ),
 					'search_items'	    => __( 'Search Image viewer', 'image-viewer' ),
 					'not_found'		      => __( 'Sorry, we couldn\'t find the Image viewers you are looking for.', 'image-viewer' )

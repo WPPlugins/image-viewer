@@ -7,8 +7,8 @@ if (! class_exists('bpivbBlock')) {
     {
         public function __construct()
         {
-            add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
             add_action('init', [$this, 'onInit']);
+            add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
             add_action('enqueue_block_editor_assets', [$this, 'bpivbEnqueueBlockEditorAssets']);
             add_action('enqueue_block_assets', [$this, "bpivbFrontendScript"]);
             add_action('rest_api_init', function () {
@@ -50,14 +50,32 @@ if (! class_exists('bpivbBlock')) {
                             return new WP_Error('no_url', 'No URL provided', ['status' => 400]);
                         }
 
-                        $response = wp_remote_get($url);
+                        $response = wp_safe_remote_get($url);
 
                         if (is_wp_error($response)) {
                             return new WP_Error('fetch_failed', 'Failed to fetch image', ['status' => 500]);
                         }
-
+// !update
+                        // $body = wp_remote_retrieve_body($response);
+                        // $type = wp_remote_retrieve_header($response, 'content-type');
+                        
+                        // AFTER (যোগ করুন):
                         $body = wp_remote_retrieve_body($response);
                         $type = wp_remote_retrieve_header($response, 'content-type');
+                        // Safe Image Mime Types Whitelist
+                        $allowed_mime_types = [ 'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp' ];
+                        $clean_type = '';
+                        foreach ( $allowed_mime_types as $mime ) {
+                            if ( strpos( strtolower( $type ), $mime ) !== false ) {
+                                $clean_type = $mime;
+                                break;
+                            }
+                        }
+                        if ( empty( $clean_type ) ) {
+                            return new WP_Error('invalid_mime', 'The requested file is not a valid image format.', ['status' => 400]);
+                        }
+
+
 
                         //jekno akta method use kore kaj kore pari
                         //?method 1 Directly send headers and output (bypassing WP_REST_Response) - not recommended but works for binary data
@@ -75,7 +93,7 @@ if (! class_exists('bpivbBlock')) {
                                 'Content-Length'=> strlen($body),
                             ]);
 
-                            echo $body;
+                            echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                             return true;
 
                         }, 10, 4);
@@ -113,16 +131,10 @@ if (! class_exists('bpivbBlock')) {
         public function enqueueBlockAssets()
         {
             wp_register_style('magnify', BPIVB_ASSETS_DIR . 'css/magnify.css', [], BPIVB_PLUGIN_VERSION);
-            wp_register_script('panzoom', BPIVB_ASSETS_DIR . 'js/panzoom.min.js', ['jquery'], BPIVB_PLUGIN_VERSION);
-            wp_register_script('magnify', BPIVB_ASSETS_DIR . 'js/magnify.js', ['jquery'], BPIVB_PLUGIN_VERSION);
-            wp_register_script('three', BPIVB_ASSETS_DIR . 'js/three.min.js', [], BPIVB_PLUGIN_VERSION);
-            wp_register_script('panoramajs', BPIVB_ASSETS_DIR . 'js/panorama.min.js',
-            ["three", "jquery"], BPIVB_PLUGIN_VERSION);
-        }
-
-        public function onInit()
-        {
-            register_block_type(__DIR__ . '/build');
+            wp_register_script('panzoom', BPIVB_ASSETS_DIR . 'js/panzoom.min.js', ['jquery'], BPIVB_PLUGIN_VERSION, true);
+            wp_register_script('magnify', BPIVB_ASSETS_DIR . 'js/magnify.js', ['jquery'], BPIVB_PLUGIN_VERSION, true);
+            wp_register_script('three', BPIVB_ASSETS_DIR . 'js/three.min.js', [], BPIVB_PLUGIN_VERSION, true);
+            wp_register_script('panoramajs', BPIVB_ASSETS_DIR . 'js/panorama.min.js', ["three", "jquery"], BPIVB_PLUGIN_VERSION, true);
         }
 
         //edit.js aer moddhe bpivbIsPremium  ta niye jasci
@@ -140,6 +152,13 @@ if (! class_exists('bpivbBlock')) {
                     'nonce' => wp_create_nonce('wp_rest'),
                 ]
             );
+
+            wp_enqueue_style(
+                'bpivb-image-viewer-directory-editor-css',
+                BPIVB_DIR . 'build/index.css',
+                [],
+                BPIVB_PLUGIN_VERSION
+            );
         }
 
         public function bpivbFrontendScript()
@@ -156,7 +175,10 @@ if (! class_exists('bpivbBlock')) {
             );
         }
 
-
+        public function onInit()
+        {
+            register_block_type(__DIR__ . '/build');
+        }
     }
 
     new bpivbBlock();
