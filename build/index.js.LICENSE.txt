@@ -5,11 +5,3 @@
  * Available via the MIT or new BSD license.
  * see: http://github.com/jrburke/requirejs for details
  */
-
-//! min/max scale factors user koto ta zoom korte parbe aer na parbe
-
-//!ata delete hobe 
-
-//!image ke rotation kora
-
-//!update

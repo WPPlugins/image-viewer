@@ -75,22 +75,37 @@ if ( !class_exists( 'bpivbShortcode' ) ) {
 		}
 
 		//*Shortcode render function
-		public function bpivb_onAddShortcode($atts) {
-				if (isset($atts['id'])){
-							$post = get_post($atts['id']);
-							if ($post) {
-									$blocks = parse_blocks($post->post_content);
-									foreach ($blocks as $block) {
-											if ($block['blockName'] === 'bpivb/image-viewer-directory') {
-												return render_block( $block );
-											}
-									}
-							} else {
-								return 'Post not found or invalid post type.';
-							}
+		// public function bpivb_onAddShortcode($atts) {
+		// 		if (isset($atts['id'])){
+		// 					$post = get_post($atts['id']);
+		// 					if ($post) {
+		// 							$blocks = parse_blocks($post->post_content);
+		// 							foreach ($blocks as $block) {
+		// 									if ($block['blockName'] === 'bpivb/image-viewer-directory') {
+		// 										return render_block( $block );
+		// 									}
+		// 							}
+		// 					} else {
+		// 						return 'Post not found or invalid post type.';
+		// 					}
+		// 		}
+		// }
+		public function bpivb_onAddShortcode($atts)
+		{
+			if (isset($atts['id'])) {
+				$post = get_post(intval($atts['id']));
+				if ($post && 'bpivb' === $post->post_type && 'publish' === $post->post_status) {
+					$blocks = parse_blocks($post->post_content);
+					foreach ($blocks as $block) {
+						if ($block['blockName'] === 'bpivb/image-viewer-directory') {
+							return render_block($block);
+						}
+					}
+				} else {
+					return esc_html__('Post not found or invalid post type.', 'image-viewer');
 				}
+			}
 		}
-
 	}
   new bpivbShortcode();
 }

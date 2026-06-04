@@ -91,6 +91,7 @@ if (! class_exists('bpivbBlock')) {
                                 'Content-Type'  => $type,
                                 'Cache-Control' => 'max-age=3600',
                                 'Content-Length'=> strlen($body),
+                                'X-Content-Type-Options'    => 'nosniff',
                             ]);
 
                             echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

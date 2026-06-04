@@ -32,7 +32,7 @@ if( !class_exists( 'bpivbAdminMenu' ) ) {
                  'isPremium' => bpivbIsPremium(),
                  'hasPro'    => BPIVB_HAS_PRO,
                  'adminUrl'  => admin_url(),
-                 'licenseActiveNonce' => wp_create_nonce( 'bPlLicenseActivation' ),
+                 'licenseActiveNonce' => wp_create_nonce('bpivb_license_activation' ),
                  'upgradeUrl' =>!bpivbIsPremium() && function_exists('fs_get_upgrade_url') ? fs_get_upgrade_url() : '',
                   ] ) ); ?>' >
         </div>

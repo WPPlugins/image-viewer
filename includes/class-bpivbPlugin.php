@@ -32,7 +32,7 @@ if (! class_exists('bpivbPlugin')) {
             //Load CSS/JS for post type list or edit page
             if ('edit.php' === $pagenow || 'post.php' === $pagenow) {
                 wp_enqueue_style('bpivb-admin-post-style', BPIVB_DIR . 'build/admin-post.css', [], BPIVB_PLUGIN_VERSION);
-                wp_enqueue_script('bpivb-admin-post-script', BPIVB_DIR . 'build/admin-post.js', [], BPIVB_PLUGIN_VERSION, ['wp-i18n'], true);
+                wp_enqueue_script('bpivb-admin-post-script', BPIVB_DIR . 'build/admin-post.js', ['wp-i18n'], BPIVB_PLUGIN_VERSION,  true);
             }
         }
     }
