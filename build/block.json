@@ -657,28 +657,28 @@
   "editorScript": [
     "file:./index.js",
     "jquery",
-    "panzoom",
-    "magnify",
-    "three",
-    "panoramajs",
+    "bpivb-panzoom",
+    "bpivb-magnify",
+    "bpivb-three",
+    "bpivb-panoramajs",
     "wp-api",
     "wp-util"
   ],
   "editorStyle": [
     "file:./index.css",
-    "magnify"
+    "bpivb-magnify"
   ],
   "style": [
-    "file:./view.css",
-    "magnify"
+    "file:./Frontend/view.css",
+    "bpivb-magnify"
   ],
   "render": "file:./render.php",
   "viewScript": [
-    "file:./view.js",
+    "file:./Frontend/view.js",
     "jquery",
-    "panzoom",
-    "magnify",
-    "three",
-    "panoramajs"
+    "bpivb-panzoom",
+    "bpivb-magnify",
+    "bpivb-three",
+    "bpivb-panoramajs"
   ]
 }

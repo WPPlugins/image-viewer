@@ -59,8 +59,8 @@ if ( !class_exists( 'bpivbShortcode' ) ) {
 		//*shortcode list create this function.
 		public function manage_bpivb_postsColumns( $defaults ) {
 			unset( $defaults['date'] );
-			$defaults['shortcode'] = 'ShortCode';
-			$defaults['date'] = 'Date';
+			$defaults['shortcode'] = __('Shortcode', 'image-viewer');
+			$defaults['date']      = __('Date', 'image-viewer');
 			return $defaults;
 		}
 
@@ -92,7 +92,7 @@ if ( !class_exists( 'bpivbShortcode' ) ) {
 		// }
 		public function bpivb_onAddShortcode($atts)
 		{
-			if (isset($atts['id'])) {
+			if (is_array($atts) && isset($atts['id'])) {
 				$post = get_post(intval($atts['id']));
 				if ($post && 'bpivb' === $post->post_type && 'publish' === $post->post_status) {
 					$blocks = parse_blocks($post->post_content);

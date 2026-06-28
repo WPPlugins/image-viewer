@@ -2,8 +2,10 @@
   if (! defined('ABSPATH')) {
     exit;
   }
-  //!update 
-       $id = wp_unique_id( 'bpivbImageViewer-' );
+/**
+ * @var array $attributes
+ */
+  $id = wp_unique_id( 'bpivbImageViewer-' );
 
 ?>
   <div 

@@ -50,54 +50,65 @@ if (! class_exists('bpivbBlock')) {
                             return new WP_Error('no_url', 'No URL provided', ['status' => 400]);
                         }
 
-                        $response = wp_safe_remote_get($url);
+                        // Bypass transient cache for editors/admins to see instant updates
+                        $bypass_cache = current_user_can('edit_posts');
 
-                        if (is_wp_error($response)) {
-                            return new WP_Error('fetch_failed', 'Failed to fetch image', ['status' => 500]);
-                        }
-// !update
+                        // Generate unique cache key based on URL
+                        $cache_key = 'bpivb_img_' . md5($url);
+                        $cached_data = $bypass_cache ? false : get_transient($cache_key);
+
+                        if (false !== $cached_data) {
+                            $body = $cached_data['body'];
+                            $clean_type = $cached_data['type'];
+                        } else {
+                            $response = wp_safe_remote_get($url);
+
+                            if (is_wp_error($response)) {
+                                return new WP_Error('fetch_failed', 'Failed to fetch image', ['status' => 500]);
+                            }
+                        // !update
                         // $body = wp_remote_retrieve_body($response);
                         // $type = wp_remote_retrieve_header($response, 'content-type');
-                        
-                        // AFTER (যোগ করুন):
-                        $body = wp_remote_retrieve_body($response);
-                        $type = wp_remote_retrieve_header($response, 'content-type');
-                        // Safe Image Mime Types Whitelist
-                        $allowed_mime_types = [ 'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp' ];
-                        $clean_type = '';
-                        foreach ( $allowed_mime_types as $mime ) {
-                            if ( strpos( strtolower( $type ), $mime ) !== false ) {
-                                $clean_type = $mime;
-                                break;
+
+                            $body = wp_remote_retrieve_body($response);
+                            $type = wp_remote_retrieve_header($response, 'content-type');
+                            
+                            // Safe Image Mime Types Whitelist
+                            $allowed_mime_types = [ 'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp' ];
+                            $clean_type = '';
+                            foreach ( $allowed_mime_types as $mime ) {
+                                if ( strpos( strtolower( $type ), $mime ) !== false ) {
+                                    $clean_type = $mime;
+                                    break;
+                                }
                             }
+                            if ( empty( $clean_type ) ) {
+                                return new WP_Error('invalid_mime', 'The requested file is not a valid image format.', ['status' => 400]);
+                            }
+
+                            // Cache the safe image data for 12 hours
+                            set_transient($cache_key, [
+                                'body' => $body,
+                                'type' => $clean_type
+                            ], 12 * HOUR_IN_SECONDS);
                         }
-                        if ( empty( $clean_type ) ) {
-                            return new WP_Error('invalid_mime', 'The requested file is not a valid image format.', ['status' => 400]);
-                        }
-
-
-
-                        //jekno akta method use kore kaj kore pari
-                        //?method 1 Directly send headers and output (bypassing WP_REST_Response) - not recommended but works for binary data
-                        // header('Content-Type: ' . $type);
-                        // echo $body;
-                        // exit;
 
                         //?method 2 rest_pre_serve_request filter use kore response send korteci
-                        add_filter('rest_pre_serve_request', function ($served, $result, $request, $server) use ($body, $type) {
+                        // Use $clean_type instead of raw $type in headers
+                        add_filter('rest_pre_serve_request', function ($served, $result, $request, $server) use ($body, $clean_type) {
 
                             // WordPress way to send headers (no direct header())
                             $server->send_headers([
-                                'Content-Type'  => $type,
-                                'Cache-Control' => 'max-age=3600',
-                                'Content-Length'=> strlen($body),
+                                'Content-Type'              => $clean_type, // Safely use the whitelisted MIME type
+                                'Cache-Control'             => 'max-age=3600',
+                                'Content-Length'            => strlen($body),
                                 'X-Content-Type-Options'    => 'nosniff',
                             ]);
 
                             echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                             return true;
-
                         }, 10, 4);
+
 
                         return new WP_REST_Response(null, 200);
 
@@ -131,11 +142,11 @@ if (! class_exists('bpivbBlock')) {
 
         public function enqueueBlockAssets()
         {
-            wp_register_style('magnify', BPIVB_ASSETS_DIR . 'css/magnify.css', [], BPIVB_PLUGIN_VERSION);
-            wp_register_script('panzoom', BPIVB_ASSETS_DIR . 'js/panzoom.min.js', ['jquery'], BPIVB_PLUGIN_VERSION, true);
-            wp_register_script('magnify', BPIVB_ASSETS_DIR . 'js/magnify.js', ['jquery'], BPIVB_PLUGIN_VERSION, true);
-            wp_register_script('three', BPIVB_ASSETS_DIR . 'js/three.min.js', [], BPIVB_PLUGIN_VERSION, true);
-            wp_register_script('panoramajs', BPIVB_ASSETS_DIR . 'js/panorama.min.js', ["three", "jquery"], BPIVB_PLUGIN_VERSION, true);
+            wp_register_style('bpivb-magnify', BPIVB_ASSETS_DIR . 'css/magnify.css', [], BPIVB_PLUGIN_VERSION);
+            wp_register_script('bpivb-panzoom', BPIVB_ASSETS_DIR . 'js/panzoom.min.js', ['jquery'], BPIVB_PLUGIN_VERSION, true);
+            wp_register_script('bpivb-magnify', BPIVB_ASSETS_DIR . 'js/magnify.js', ['jquery'], BPIVB_PLUGIN_VERSION, true);
+            wp_register_script('bpivb-three', BPIVB_ASSETS_DIR . 'js/three.min.js', [], BPIVB_PLUGIN_VERSION, true);
+            wp_register_script('bpivb-panoramajs', BPIVB_ASSETS_DIR . 'js/panorama.min.js', ["bpivb-three", "jquery"], BPIVB_PLUGIN_VERSION, true);
         }
 
         //edit.js aer moddhe bpivbIsPremium  ta niye jasci

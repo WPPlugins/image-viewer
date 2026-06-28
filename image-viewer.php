@@ -3,7 +3,7 @@
 /**
  * Plugin Name: All In One Image Viewer
  * Description: A powerful Gutenberg block plugin that lets you display images with advanced interactive features like zoom, magnify, map view, hotspots, and Comparison Slider.
- * Version: 1.0.7
+ * Version: 1.0.8
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv3 or later
@@ -18,7 +18,7 @@ if ( function_exists( 'iv_fs' ) ) {
     iv_fs()->set_basename( false, __FILE__ );
 } else {
     // Constant
-    define( 'BPIVB_PLUGIN_VERSION', ( isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.7' ) );
+    define( 'BPIVB_PLUGIN_VERSION', ( isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.8' ) );
     define( 'BPIVB_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
     define( 'BPIVB_DIR', plugin_dir_url( __FILE__ ) );
     define( 'BPIVB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );

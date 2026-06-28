@@ -1,10 +1,10 @@
 === All In One Image Viewer – Zoom, Maps & Comparison  ===
-Contributors: abuhayat, bplugins, tomorbplugins
+Contributors: abuhayat, bplugins, tomorbplugins, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, before after slider, image gallery, photo viewer, gutenberg block
-Requires at least: 6.5+
+Requires at least: 6.5
 Tested up to: 7.0
-Stable tag: 1.0.7
+Stable tag: 1.0.8 
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -22,50 +22,50 @@ Whether you run an eCommerce store, photography portfolio, real estate website, 
 
 ### Key Features – Free Version
 
-– **Four Image Viewer Modes**: Choose from Zoom, Magnify, Map, and Rotation viewer modes to display images in the most suitable way for your content.
+- **Four Image Viewer Modes**: Choose from Zoom, Magnify, Map, and Rotation viewer modes to display images in the most suitable way for your content.
 
-– **Zoom Viewer with Full Controls**:  Enable or disable Pan, Zoom, X-Axis, and Y-Axis, set Start Scale, and control Zoom Step for precise image inspection.
+- **Zoom Viewer with Full Controls**:  Enable or disable Pan, Zoom, X-Axis, and Y-Axis, set Start Scale, and control Zoom Step for precise image inspection.
 
-– **Magnify Viewer Options**: Highlight specific image areas using magnification with adjustable speed and timeout settings.
+- **Magnify Viewer Options**: Highlight specific image areas using magnification with adjustable speed and timeout settings.
 
-– **Interactive Image Map**: Add multiple map items on an image with full control over: Link URL, Link target, Title, Width & height, Top & left positioning, Drag & drop placement for each map item.
+- **Interactive Image Map**: Add multiple map items on an image with full control over: Link URL, Link target, Title, Width & height, Top & left positioning, Drag & drop placement for each map item.
 
-– **Rotation Viewer**: Rotate images smoothly with options to: Set custom width and height, Enable or disable auto-rotation, Control auto-rotate speed, Hide or show rotation controls.
+- **Rotation Viewer**: Rotate images smoothly with options to: Set custom width and height, Enable or disable auto-rotation, Control auto-rotate speed, Hide or show rotation controls.
 
-– **Responsive & Touch Friendly** : Works smoothly on desktop, tablet, and mobile devices, including touch gestures.
+- **Responsive & Touch Friendly** : Works smoothly on desktop, tablet, and mobile devices, including touch gestures.
 
-– **Unlimited Usage**: Use the Image Viewer block unlimited times across posts and pages.
+- **Unlimited Usage**: Use the Image Viewer block unlimited times across posts and pages.
 
-– **Theme Compatibility**: Fully compatible with all standard WordPress themes.
+- **Theme Compatibility**: Fully compatible with all standard WordPress themes.
 
-– **Lightweight & Performance Optimized**: Clean and optimized code ensures fast loading and smooth interaction.
+- **Lightweight & Performance Optimized**: Clean and optimized code ensures fast loading and smooth interaction.
 
 
 ###  Pro Version Features
 
-– **8 Premium Viewer Styles**:  Choose from 8 professionally designed styles for modern and visually appealing image presentation.
+- **8 Premium Viewer Styles**:  Choose from 8 professionally designed styles for modern and visually appealing image presentation.
 
-– **Fully Responsive Design**:  All Pro styles are 100% responsive, optimized for desktop, tablet, and mobile devices.
+- **Fully Responsive Design**:  All Pro styles are 100% responsive, optimized for desktop, tablet, and mobile devices.
 
-– **Custom Styling Options**: Control border radius, background colors, shadows, padding, margins, and image positioning — design each viewer your way.
+- **Custom Styling Options**: Control border radius, background colors, shadows, padding, margins, and image positioning — design each viewer your way.
 
-– **Advanced Typography Controls**: Customize font family, size, weight, line height, color, and alignment for titles, labels, and captions.
+- **Advanced Typography Controls**: Customize font family, size, weight, line height, color, and alignment for titles, labels, and captions.
 
-– **Zoom Pan Viewer**: Advanced zoom and pan image viewing with full control over viewer width & height, zoom in/out, drag & pan interaction, header buttons, and smooth mouse, scroll, and touch gesture support.
+- **Zoom Pan Viewer**: Advanced zoom and pan image viewing with full control over viewer width & height, zoom in/out, drag & pan interaction, header buttons, and smooth mouse, scroll, and touch gesture support.
 
-– **Transform Image**: Advanced image transformation with full control over viewer width & height, image rotation angle, flip direction, brightness and contrast adjustment, and one-click reset for precise visual tuning.
+- **Transform Image**: Advanced image transformation with full control over viewer width & height, image rotation angle, flip direction, brightness and contrast adjustment, and one-click reset for precise visual tuning.
 
-– **Masking**: Creative image masking with full control over mask shape, size, position, repeat behavior, and custom width & height to highlight or reveal specific areas with precision.
+- **Masking**: Creative image masking with full control over mask shape, size, position, repeat behavior, and custom width & height to highlight or reveal specific areas with precision.
 
-– **Image Comparison Slider**: Interactive before/after image comparison with full control over viewer width & height, image swap, label show/hide, label position, custom before/after texts, divider icon customization, and optional control buttons for a clear comparison experience.
+- **Image Comparison Slider**: Interactive before/after image comparison with full control over viewer width & height, image swap, label show/hide, label position, custom before/after texts, divider icon customization, and optional control buttons for a clear comparison experience.
 
-– **Image Viewport**: Device-based image viewport control with separate width and height (settings for desktop, tablet, and mobile, ensuring perfectly optimized image display on every screen.
+- **Image Viewport**: Device-based image viewport control with separate width and height (settings for desktop, tablet, and mobile, ensuring perfectly optimized image display on every screen.
 
-– **Multi Image Overlay**: Display multiple images in layered overlay mode with add, delete, and duplicate, individual visibility toggle, opacity control, and precise width & height settings for advanced visual composition.
+- **Multi Image Overlay**: Display multiple images in layered overlay mode with add, delete, and duplicate, individual visibility toggle, opacity control, and precise width & height settings for advanced visual composition.
 
-– **Hotspot Annotations**: Create interactive image hotspots with add, delete, and duplicate hotspot support, precise X/Y positioning, tooltip enable/disable, ping animation toggle, footer show/hide, custom hotspot title & description, button icon, button text, URL linking with new-tab option, and full control over viewer width & height.
+- **Hotspot Annotations**: Create interactive image hotspots with add, delete, and duplicate hotspot support, precise X/Y positioning, tooltip enable/disable, ping animation toggle, footer show/hide, custom hotspot title & description, button icon, button text, URL linking with new-tab option, and full control over viewer width & height.
 
-– **Image Aspect Ratio**: Choose predefined aspect ratios (1:1, 16:9, 4:3, 3:2, 21:9) with object-fit modes (cover, contain, fill) and custom background color control to ensure perfectly proportioned images across all layouts and devices.
+- **Image Aspect Ratio**: Choose predefined aspect ratios (1:1, 16:9, 4:3, 3:2, 21:9) with object-fit modes (cover, contain, fill) and custom background color control to ensure perfectly proportioned images across all layouts and devices.
 
 ### Why Choose All In One Image Viewer?
 
@@ -119,10 +119,10 @@ Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, B
 
 
 ###  How to use 
-– First, install the All In One Image Viewer plugin.
-– Add the Image viewer block from the block category called "Widgets" in the Gutenberg editor.
-– You can change block settings from the right-side settings sidebar.
-– Enjoy!
+- First, install the All In One Image Viewer plugin.
+- Add the Image viewer block from the block category called "Widgets" in the Gutenberg editor.
+- You can change block settings from the right-side settings sidebar.
+- Enjoy!
 
 * For installation help, click on the Installation Tab
 
@@ -157,7 +157,7 @@ This plugin connects to the following external services from the admin dashboard
 * **Source / GitHub:**  [**Bpl-Tools GitHub**](https://github.com/bPlugins/bpl-tools)
 * **License:** [**GPL-2.0-or-later**](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: [https://github.com/bPlugins/bpl-tools#external-requests–why-they-are-made](https://github.com/bPlugins/bpl-tools#external-requests–why-they-are-made)
+* **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: [https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made](https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made)
 
 == Installation ==
 
@@ -224,6 +224,14 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 == Changelog ==
 
+= 1.0.8 – 11 June 2026 =
+* Fixed XSS security vulnerability.
+* Improved i18n translations and labels.
+* Resolved namespace conflicts.
+* Code cleanup and performance improvements.
+* Fixed caching-related performance issues.
+* Admin dashboard improvements. 
+
 = 1.0.7 – 4 June 2026 =
 * Updated API version for improved performance and compatibility.
 * Improved notice modal UI with a new modern design style.
@@ -243,13 +251,13 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Duplicate styles of hotspot annotation styles have been removed.
 
 
-= 1.0.3 – 29 January, 2026 =
+= 1.0.3 - 29 January, 2026 =
 * Added New 8 Premium Image Viewer Styles.
 
-= 1.0.2 – 17 April, 2025 =
+= 1.0.2 - 17 April, 2025 =
 * Added default image.
 
-= 1.0.1 – 29 June 2024 =
+= 1.0.1 - 29 June 2024 =
 * Changed plugin display name, block name, updated banner, and updated feature map.
 
 = 1.0.0 =
@@ -258,13 +266,22 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 == Upgrade Notice ==
 
+
+= 1.0.8 – 11 June 2026 =
+* Fixed XSS security vulnerability.
+* Improved i18n translations and labels.
+* Resolved namespace conflicts.
+* Code cleanup and performance improvements.
+* Fixed caching-related performance issues.
+* Admin dashboard improvements. 
+
 = 1.0.7 – 4 June 2026 =
 * Updated API version for improved performance and compatibility.
 * Improved notice modal UI with a new modern design style.
-* * Fixed naming consistency issues across the plugin for improved clarity and uniform structure.
+* Fixed naming consistency issues across the plugin for improved clarity and uniform structure.
 
 = 1.0.6 – 18 May 2026 =
-* Updated Shortcode UI for better usability.
+* Updated Short code UI for better usability.
 * Removed block preview and added Theme Switcher.
 * Improved Pro Modal UI design and interaction.
 
@@ -276,13 +293,13 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Fixed the image cropping issue.
 * Duplicate styles of hotspot annotation styles have been removed.
 
-= 1.0.3 – 29 January, 2026 =
+= 1.0.3 - 29 January, 2026 =
 * Added New 8 Premium Image Viewer Styles.
 
-= 1.0.2 – 17 April, 2025 =
+= 1.0.2 - 17 April, 2025 =
 * Added default image.
 
-= 1.0.1 – 29 June 2024 =
+= 1.0.1 - 29 June 2024 =
 * Changed plugin display name, block name, updated banner, and updated feature map.
 
 = 1.0.0 =

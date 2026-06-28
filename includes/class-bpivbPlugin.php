@@ -10,7 +10,6 @@ if (! class_exists('bpivbPlugin')) {
         {
             add_action('plugins_loaded', [$this, 'bpivb_Load_Dependencies']);
             add_action('admin_enqueue_scripts', [$this, 'bpivb_AdminEnqueue_Scripts']);
-
         }
         public function bpivb_Load_Dependencies()
         {
@@ -29,8 +28,9 @@ if (! class_exists('bpivbPlugin')) {
                 wp_enqueue_script('bpivb-admin-dashboard-script', BPIVB_DIR . 'build/admin/dashboard.js', ['react', 'react-dom', "wp-components", "wp-util"], BPIVB_PLUGIN_VERSION, true);
             }
 
-            //Load CSS/JS for post type list or edit page
-            if ('edit.php' === $pagenow || 'post.php' === $pagenow) {
+            //Load CSS/JS for post type list or edit page only when the post type matches 'bpivb'
+            $current_screen = get_current_screen();
+            if ($current_screen && 'bpivb' === $current_screen->post_type) {
                 wp_enqueue_style('bpivb-admin-post-style', BPIVB_DIR . 'build/admin-post.css', [], BPIVB_PLUGIN_VERSION);
                 wp_enqueue_script('bpivb-admin-post-script', BPIVB_DIR . 'build/admin-post.js', ['wp-i18n'], BPIVB_PLUGIN_VERSION,  true);
             }
