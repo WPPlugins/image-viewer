@@ -635,6 +635,9 @@
         "showLabel": true,
         "sliderDirection": "horizontal"
       }
+    },
+    "imageAccordion": {
+      "type": "object"
     }
   },
   "supports": {

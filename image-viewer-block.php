@@ -153,17 +153,13 @@ if (! class_exists('bpivbBlock')) {
         // bpivb-image-viewer-directory  ta block.json aer name ta akne Frontend Script a bcbIsPremium  jabe
         public function bpivbEnqueueBlockEditorAssets()
         {
-            wp_add_inline_script('bpivb-image-viewer-directory-editor-script',
-            'const bpivbPipecheck =  ' . wp_json_encode(bpivbIsPremium()) . ';', 'before');
+            $editor_script_data = 'var bpivbPipecheck = ' . wp_json_encode(bpivbIsPremium()) . ';';
+            $editor_script_data .= 'var BPIVB_REST = ' . wp_json_encode([
+                'root'  => esc_url_raw(rest_url()),
+                'nonce' => wp_create_nonce('wp_rest'),
+            ]) . ';';
 
-            wp_localize_script(
-                'bpivb-image-viewer-directory-editor-script',
-                'BPIVB_REST',
-                [
-                    'root'  => esc_url_raw(rest_url()),
-                    'nonce' => wp_create_nonce('wp_rest'),
-                ]
-            );
+            wp_add_inline_script('bpivb-image-viewer-directory-editor-script', $editor_script_data, 'before');
 
             wp_enqueue_style(
                 'bpivb-image-viewer-directory-editor-css',
@@ -175,16 +171,13 @@ if (! class_exists('bpivbBlock')) {
 
         public function bpivbFrontendScript()
         {
-            wp_add_inline_script('bpivb-image-viewer-directory-view-script',
-            'const bpivbPipecheck =  ' . wp_json_encode(bpivbIsPremium()) . ';', 'before');
+            $view_script_data = 'var bpivbPipecheck = ' . wp_json_encode(bpivbIsPremium()) . ';';
+            $view_script_data .= 'var BPIVB_REST = ' . wp_json_encode([
+                'root'  => esc_url_raw(rest_url()),
+                'nonce' => wp_create_nonce('wp_rest'),
+            ]) . ';';
 
-            //Pano style  aer jonno  root url and nonce sent korteci function>pano component  BPIVB_REST  ata
-             wp_localize_script('bpivb-image-viewer-directory-view-script', 'BPIVB_REST',
-                [
-                    'root'  => esc_url_raw(rest_url()),
-                    'nonce' => wp_create_nonce('wp_rest'),
-                ]
-            );
+            wp_add_inline_script('bpivb-image-viewer-directory-view-script', $view_script_data, 'before');
         }
 
         public function onInit()

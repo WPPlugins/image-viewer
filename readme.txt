@@ -1,130 +1,143 @@
-=== All In One Image Viewer – Zoom, Maps & Comparison  ===
-Contributors: abuhayat, bplugins, tomorbplugins, freemius
-Donate link: https://www.buymeacoffee.com/abuhayat
+=== All In One Image Viewer – showcase images with zoom, pan and compare ===
+Contributors: abuhayat, bplugins, tomorbplugins, himur98, freemius
 Tags: block, before after slider, image gallery, photo viewer, gutenberg block
-Requires at least: 6.5
 Tested up to: 7.0
-Stable tag: 1.0.8 
+Stable tag: 1.0.9
 Requires PHP: 7.4
+Requires at least: 6.5
+Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-A Gutenberg block to display images with zoom, magnify, map, pan viewer, comparison slider, masking, transform, and more.
+Gutenberg image viewer block with zoom, magnifier, image map, rotation, hotspots, before/after comparison slider, masking, and pan viewer.
 
 == Description ==
 
-All In One Image Viewer is a powerful and feature-rich WordPress Image Viewer Plugin designed for Gutenberg. It helps you create interactive image experiences using Image Zoom, Image Magnifier, Image Map, Image Rotation, Hotspot Annotations, Image Comparison Slider, Zoom Pan Viewer, Image Overlay, Image Masking, Image Transform, Viewport Controls, and Aspect Ratio management.
+**Turn static images into interactive experiences visitors can zoom, magnify, rotate, compare, and explore – all from one Gutenberg block.**
 
-Whether you run an eCommerce store, photography portfolio, real estate website, educational platform, art galleries, media website, agency, or business website, this plugin makes it easy to display images more engagingly and interactively.
+[**Image Viewer**](https://bplugins.com/products/image-viewer/) | [**Documentation**](https://bplugins.com/docs/image-viewer) | [**Pricing**](https://bplugins.com/products/image-viewer/pricing/) | [**Support**](https://bplugins.com/support/)
 
-**[Image Viewer](https://bplugins.com/products/image-viewer/)** | [**Pricing**](https://bplugins.com/products/image-viewer/pricing/) | **[Documentation](https://bplugins.com/docs/image-viewer)  | [**Support**](https://bplugins.com/support/)**
+### Why All In One Image Viewer?
 
+Most sites need several plugins to get image zoom, a magnifier, an image map, and a before/after slider. **All In One Image Viewer** combines multiple image interaction technologies into a single Gutenberg block: Image Zoom, Image Magnifier, Image Map, Image Rotation, Hotspot Annotations, Image Comparison Slider, Zoom Pan Viewer, Image Overlay, Image Masking, Image Transform, Viewport Controls, and Aspect Ratio management – no code required.
 
-### Key Features – Free Version
+Whether you run an eCommerce store, photography portfolio, real estate website, educational platform, art gallery, media site, agency, or business website, this plugin makes it easy to display images in a more engaging and interactive way. It is lightweight, performance-optimized, and works smoothly on desktop, tablet, and mobile – including touch gestures.
 
-- **Four Image Viewer Modes**: Choose from Zoom, Magnify, Map, and Rotation viewer modes to display images in the most suitable way for your content.
+### Free Features
 
-- **Zoom Viewer with Full Controls**:  Enable or disable Pan, Zoom, X-Axis, and Y-Axis, set Start Scale, and control Zoom Step for precise image inspection.
+- **Four Image Viewer Modes:** Choose from Zoom, Magnify, Map, and Rotation viewer modes to display images the most suitable way for your content.
+- **Zoom Viewer with Full Controls:** Enable or disable Pan, Zoom, X-Axis, and Y-Axis; set Start Scale and Zoom Step for precise image inspection.
+- **Magnify Viewer Options:** Highlight specific image areas using magnification with adjustable speed and timeout settings.
+- **Interactive Image Map:** Add multiple map items with control over link URL, link target, title, width and height, top/left positioning, and drag-and-drop placement.
+- **Rotation Viewer:** Rotate images smoothly with custom width/height, auto-rotation on/off, auto-rotate speed, and show/hide rotation controls.
+- **Responsive & Touch Friendly:** Works smoothly on desktop, tablet, and mobile, including touch gestures.
+- **Unlimited Usage:** Use the Image Viewer block as many times as you want across posts and pages.
+- **Theme Compatibility:** Fully compatible with all standard WordPress themes.
+- **Lightweight & Performance Optimized:** Clean, optimized code for fast loading and smooth interaction.
 
-- **Magnify Viewer Options**: Highlight specific image areas using magnification with adjustable speed and timeout settings.
+### Pro Version
 
-- **Interactive Image Map**: Add multiple map items on an image with full control over: Link URL, Link target, Title, Width & height, Top & left positioning, Drag & drop placement for each map item.
+- **9 Premium Viewer Styles:** Professionally designed styles for modern, visually appealing image presentation.
+- **Interactive Image Accordion:** Display multiple images in a sleek accordion that expands on hover or click – perfect for portfolios, product features, and team members, with custom titles and descriptions.
+- **Zoom Pan Viewer:** Advanced zoom and pan with control over viewer size, zoom in/out, drag-and-pan interaction, header buttons, and smooth mouse, scroll, and touch support.
+- **Image Comparison Slider:** Interactive before/after comparison with image swap, label show/hide and positioning, custom before/after texts, divider icon customization, and optional control buttons.
+- **Hotspot Annotations:** Add, delete, and duplicate hotspots with precise X/Y positioning, tooltips, ping animation, custom titles and descriptions, button icon/text, and URL linking.
+- **Transform Image:** Rotation angle, flip direction, brightness and contrast adjustment, and one-click reset.
+- **Masking:** Creative image masking with control over mask shape, size, position, repeat behavior, and dimensions.
+- **Multi Image Overlay:** Layered overlays with add/delete/duplicate, per-image visibility, opacity control, and precise sizing.
+- **Image Viewport:** Separate width and height settings for desktop, tablet, and mobile.
+- **Image Aspect Ratio:** Predefined ratios (1:1, 16:9, 4:3, 3:2, 21:9) with object-fit modes and background color control.
+- **Custom Styling & Typography:** Border radius, backgrounds, shadows, padding, margins, plus font family, size, weight, line height, color, and alignment for titles, labels, and captions.
 
-- **Rotation Viewer**: Rotate images smoothly with options to: Set custom width and height, Enable or disable auto-rotation, Control auto-rotate speed, Hide or show rotation controls.
+### How to Use – Quick Start
 
-- **Responsive & Touch Friendly** : Works smoothly on desktop, tablet, and mobile devices, including touch gestures.
+1. Install and activate the **All In One Image Viewer** plugin.
+2. In the Gutenberg editor, add the **Image Viewer** block from the "Widgets" block category.
+3. Pick a viewer mode and adjust settings from the right-side settings sidebar.
+4. Publish and enjoy!
 
-- **Unlimited Usage**: Use the Image Viewer block unlimited times across posts and pages.
+### Use Cases
 
-- **Theme Compatibility**: Fully compatible with all standard WordPress themes.
+- **eCommerce Stores:** Let shoppers zoom and magnify product images before buying.
+- **Photography Portfolios:** Present work with pan, zoom, and professional viewers.
+- **Real Estate Websites:** Highlight property details with hotspots and image maps.
+- **Education Platforms:** Annotate diagrams and visuals with interactive hotspots.
+- **Agencies & Businesses:** Show before/after transformations with the comparison slider.
 
-- **Lightweight & Performance Optimized**: Clean and optimized code ensures fast loading and smooth interaction.
+== Installation ==
 
+**From your WordPress dashboard (recommended):**
 
-###  Pro Version Features
+1. Go to **Plugins → Add New**.
+2. Search for **"All In One Image Viewer"**.
+3. Click **Install Now**, then **Activate**.
+4. Add the **Image Viewer** block to any post or page from the Gutenberg editor.
 
-- **8 Premium Viewer Styles**:  Choose from 8 professionally designed styles for modern and visually appealing image presentation.
+**Manual installation:**
 
-- **Fully Responsive Design**:  All Pro styles are 100% responsive, optimized for desktop, tablet, and mobile devices.
+1. Download the **Image Viewer** plugin (*.zip file*).
+2. In your admin area, go to **Plugins → Add New** and click **Upload Plugin**.
+3. Choose the **`imager-viewer.zip`** file and click **Install Now**.
+4. Activate the plugin through the **Plugins** menu in WordPress.
 
-- **Custom Styling Options**: Control border radius, background colors, shadows, padding, margins, and image positioning — design each viewer your way.
+== Frequently Asked Questions ==
 
-- **Advanced Typography Controls**: Customize font family, size, weight, line height, color, and alignment for titles, labels, and captions.
+= Is All In One Image Viewer free? =
 
-- **Zoom Pan Viewer**: Advanced zoom and pan image viewing with full control over viewer width & height, zoom in/out, drag & pan interaction, header buttons, and smooth mouse, scroll, and touch gesture support.
+Yes, it is a free Gutenberg block plugin. A Pro version adds premium viewer styles, the comparison slider, hotspot annotations, masking, and more advanced tools.
 
-- **Transform Image**: Advanced image transformation with full control over viewer width & height, image rotation angle, flip direction, brightness and contrast adjustment, and one-click reset for precise visual tuning.
+= What viewer modes are included in the free version? =
 
-- **Masking**: Creative image masking with full control over mask shape, size, position, repeat behavior, and custom width & height to highlight or reveal specific areas with precision.
+The free version includes four viewer modes: Zoom, Magnify, Map, and Rotation – each with its own configuration options.
 
-- **Image Comparison Slider**: Interactive before/after image comparison with full control over viewer width & height, image swap, label show/hide, label position, custom before/after texts, divider icon customization, and optional control buttons for a clear comparison experience.
+= Can I create a before/after image comparison slider? =
 
-- **Image Viewport**: Device-based image viewport control with separate width and height (settings for desktop, tablet, and mobile, ensuring perfectly optimized image display on every screen.
+Yes. The Image Comparison Slider is available in the Pro version, with image swap, labels, custom texts, divider icon customization, and optional control buttons.
 
-- **Multi Image Overlay**: Display multiple images in layered overlay mode with add, delete, and duplicate, individual visibility toggle, opacity control, and precise width & height settings for advanced visual composition.
+= Does it work on mobile and touch devices? =
 
-- **Hotspot Annotations**: Create interactive image hotspots with add, delete, and duplicate hotspot support, precise X/Y positioning, tooltip enable/disable, ping animation toggle, footer show/hide, custom hotspot title & description, button icon, button text, URL linking with new-tab option, and full control over viewer width & height.
+Yes. The viewers are responsive and touch friendly, working smoothly on desktop, tablet, and mobile with touch gesture support.
 
-- **Image Aspect Ratio**: Choose predefined aspect ratios (1:1, 16:9, 4:3, 3:2, 21:9) with object-fit modes (cover, contain, fill) and custom background color control to ensure perfectly proportioned images across all layouts and devices.
+= Does it work with any WordPress theme? =
 
-### Why Choose All In One Image Viewer?
+Yes, it will work with any standard WordPress theme.
 
-If you are looking for a complete Image Viewer Plugin for WordPress, this plugin provides multiple image interaction tools in a single Gutenberg block. All In One Image Viewer combines multiple image interaction technologies into a single Gutenberg block, allowing website owners to create engaging, responsive, and interactive image experiences without writing code.
+= Can I change block settings? =
 
-Whether you need an Image Zoom Plugin, Image Magnifier, Interactive Image Map, Before After Image Slider, Hotspot Image Viewer, or Zoom Pan Viewer, this plugin provides everything in one solution.
+Yes, you can change block settings from the Gutenberg block editor's right sidebar.
 
-### With All In One Image Viewer, you can:
+= How many times can I reuse the block? =
 
-✔ Create interactive Image Zoom effects
+You can use the block unlimited times across posts and pages.
 
-✔ Add Image Magnifier functionality
+= Does this block require any coding knowledge? =
 
-✔ Build clickable Image Maps
+No, this block is beginner-friendly and does not require any coding knowledge to use.
 
-✔ Create Before & After Image Comparison Sliders
+== Screenshots ==
 
-✔ Add Hotspot Annotations with tooltips
-
-✔ Enable smooth Zoom and Pan interactions
-
-✔ Rotate images interactively
-
-✔ Create layered Multi Image Overlays
-
-✔ Apply creative Image Masking effects
-
-✔ Transform images with rotation and flipping
-
-✔ Control image display using responsive Viewports
-
-✔ Manage custom Aspect Ratios across devices
-
-✔ Improve image engagement and user interaction
-
-✔ Enhance WooCommerce product image presentation
-
-✔ Display professional photography portfolios
-
-
-### Why is All In One Image Viewer such a game-changer? 
-
-* **Configure** — You can easily modify the Image Viewer plugin to suit your needs. Your work will go more quickly thanks to the Image Viewer plugin's features and simplicity of use.
-
-* **There are eight different viewer types** — rotate, zoom, map, zoom pan viewer, viewport, comparison slider, aspect ratio, masking, multi image overlay, hotspot, and transform.
-
-* **Customer Service** — Our staff is always available to assist you. It's easy for users to <a href="https://bplugins.com/support" target="_blank">**ask questions**</a> and get quick answers.
-
-* **Updates** — With frequent updates, we bring the functionality and performance of the plugin up to date. Upgrading to newer versions is also easy, ensuring uninterrupted service.
-
-
-
-###  How to use 
-- First, install the All In One Image Viewer plugin.
-- Add the Image viewer block from the block category called "Widgets" in the Gutenberg editor.
-- You can change block settings from the right-side settings sidebar.
-- Enjoy!
-
-* For installation help, click on the Installation Tab
+1. Zoom Preview
+2. Zoom Settings
+3. Magnify Preview & Settings
+4. Map Preview & Settings
+5. Map Settings
+6. Pano or Rotation Preview & Settings
+7. Transform Image Preview & Settings
+8. Masking Preview & Settings
+9. Viewport Preview & Settings
+10. MultImage Overlay Preview
+11. MultImage Overlay Settings
+12. Aspect Ratio Preview
+13. Aspect Ratio Settings
+14. Hotspot Annotations Preview
+15. Hotspot Annotations General Settings
+16. Hotspot Annotations Style Settings
+17. Zoom & Pan Viewer Preview
+18. Zoom & Pan Viewer General & Style Settings
+19. Image Comparison Slider Preview
+20. Image Comparison Slider General & Style Settings
+21. Interactive Image Accordion Preview
+22. Interactive Image Accordion Settings
 
 == External Services ==
 
@@ -159,70 +172,12 @@ This plugin connects to the following external services from the admin dashboard
 * **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
 * **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: [https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made](https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made)
 
-== Installation ==
-
-= From Gutenberg Editor: =
-1. Go to the WordPress Block/Gutenberg Editor
-2. Search For **Image viewer**
-3. Click on the **Image viewer** to add the block
-
-= Download & Upload: =
-1. Download the **Image viewer** plugin (*.zip file*)
-2. In your admin area, go to the Plugins menu and click on **Add New**
-3. Click on **Upload Plugin** and choose the **`imager-viewer.zip`** file and click on **Install Now**
-4. Activate the plugin and Enjoy!
-
-= Manually: =
-1. Download and upload the **Image viewer** plugin to the **`/wp-content/plugins/`** directory
-2. Activate the plugin through the Plugins menu in WordPress
-
-== Frequently Asked Questions ==
-
-= Is Image viewer free? =
-
-Yes, Image viewer is a free Gutenberg block plugin.
-
-= Does it work with any WordPress theme? =
-
-Yes, it will work with any standard WordPress theme.
-
-= Can I change block settings? =
-
-Yes, you can change block settings from the Gutenberg block editor's right sidebar.
-
-= How many times can I reuse a block? =
-
-You can use unlimited times as you want.
-
-= Does this block require any coding knowledge? =
-
-No, this block is beginner-friendly and does not require any coding knowledge to use.
-
-== Screenshots ==
-
-1. Zoom Preview
-2. Zoom Settings
-3. Magnify Preview & Settings
-4. Map Preview & Settings
-5. Map Settings
-6. Pano or Rotation Preview & Settings
-7. Transform Image Preview & Settings
-8. Masking Preview & Settings
-9. Viewport Preview & Settings
-10. MultImage Overlay Preview
-11. MultImage Overlay Settings
-12. Aspect Ratio Preview
-13. Aspect Ratio Settings
-14. Hotspot Annotations Preview
-15. Hotspot Annotations General Settings
-16. Hotspot Annotations Style Settings
-17. Zoom & Pan Viewer Preview
-18. Zoom & Pan Viewer General & Style Settings
-19. Image Comparison Slider Preview
-20. Image Comparison Slider General & Style Settings
-
-
 == Changelog ==
+
+= 1.0.9 – 4 July 2026 =
+* Admin Dashboard: Banner Update.
+* New Theme: Interactive Image Accordion.
+* Improved: Freemius Pro Detection.
 
 = 1.0.8 – 11 June 2026 =
 * Fixed XSS security vulnerability.
@@ -230,7 +185,7 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Resolved namespace conflicts.
 * Code cleanup and performance improvements.
 * Fixed caching-related performance issues.
-* Admin dashboard improvements. 
+* Admin dashboard improvements.
 
 = 1.0.7 – 4 June 2026 =
 * Updated API version for improved performance and compatibility.
@@ -238,7 +193,7 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Fixed naming consistency issues across the plugin for improved clarity and uniform structure.
 
 = 1.0.6 – 18 May 2026 =
-* Updated Shortcode UI for better usability.
+* Updated Short code UI for better usability.
 * Removed block preview and added Theme Switcher.
 * Improved Pro Modal UI design and interaction.
 
@@ -266,6 +221,10 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 == Upgrade Notice ==
 
+= 1.0.9 – 4 July 2026 =
+* New Theme: Interactive Image Accordion.
+* Improved: Freemius Pro Detection.
+* Admin Dashboard: Banner Update.
 
 = 1.0.8 – 11 June 2026 =
 * Fixed XSS security vulnerability.
@@ -273,7 +232,7 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Resolved namespace conflicts.
 * Code cleanup and performance improvements.
 * Fixed caching-related performance issues.
-* Admin dashboard improvements. 
+* Admin dashboard improvements.
 
 = 1.0.7 – 4 June 2026 =
 * Updated API version for improved performance and compatibility.
@@ -281,7 +240,7 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Fixed naming consistency issues across the plugin for improved clarity and uniform structure.
 
 = 1.0.6 – 18 May 2026 =
-* Updated Short code UI for better usability.
+* Updated Shortcode UI for better usability.
 * Removed block preview and added Theme Switcher.
 * Improved Pro Modal UI design and interaction.
 

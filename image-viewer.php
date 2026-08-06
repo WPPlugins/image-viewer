@@ -1,12 +1,11 @@
 <?php
-
 /**
  * Plugin Name: All In One Image Viewer
  * Description: A powerful Gutenberg block plugin that lets you display images with advanced interactive features like zoom, magnify, map view, hotspots, and Comparison Slider.
- * Version: 1.0.8
+ * Version: 1.0.9
  * Author: bPlugins
  * Author URI: http://bplugins.com
- * License: GPLv3 or later
+ * License: GPLv3 or later 
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: image-viewer
  */
@@ -18,11 +17,11 @@ if ( function_exists( 'iv_fs' ) ) {
     iv_fs()->set_basename( false, __FILE__ );
 } else {
     // Constant
-    define( 'BPIVB_PLUGIN_VERSION', ( isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.8' ) );
+    define( 'BPIVB_PLUGIN_VERSION', ( isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.9' ) );
     define( 'BPIVB_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
     define( 'BPIVB_DIR', plugin_dir_url( __FILE__ ) );
     define( 'BPIVB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
-    define( 'BPIVB_HAS_PRO', plugin_basename( __FILE__ ) === 'image-viewer-pro/image-viewer.php' );
+    define( 'BPIVB_HAS_PRO', file_exists( dirname( __FILE__ ) . '/vendor/freemius/start.php' ) );
     if ( !function_exists( 'iv_fs' ) ) {
         function iv_fs() {
             global $iv_fs;
