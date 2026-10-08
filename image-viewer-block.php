@@ -9,6 +9,7 @@ if (! class_exists('bpivbBlock')) {
         {
             add_action('init', [$this, 'onInit']);
             add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
+            add_action('enqueue_block_assets', [$this, 'pinBlockStyleVersions'], 5);
             add_action('enqueue_block_editor_assets', [$this, 'bpivbEnqueueBlockEditorAssets']);
             add_action('enqueue_block_assets', [$this, "bpivbFrontendScript"]);
             add_action('rest_api_init', function () {
@@ -149,14 +150,22 @@ if (! class_exists('bpivbBlock')) {
             wp_register_script('bpivb-panoramajs', BPIVB_ASSETS_DIR . 'js/panorama.min.js', ["bpivb-three", "jquery"], BPIVB_PLUGIN_VERSION, true);
         }
 
-        //edit.js aer moddhe bpivbIsPremium  ta niye jasci
-        // bpivb-image-viewer-directory  ta block.json aer name ta akne Frontend Script a bcbIsPremium  jabe
+        // bpivb-image-viewer-directory ta block.json aer name
         public function bpivbEnqueueBlockEditorAssets()
         {
-            $editor_script_data = 'var bpivbPipecheck = ' . wp_json_encode(bpivbIsPremium()) . ';';
-            $editor_script_data .= 'var BPIVB_REST = ' . wp_json_encode([
+            $editor_script_data = 'var BPIVB_REST = ' . wp_json_encode([
                 'root'  => esc_url_raw(rest_url()),
                 'nonce' => wp_create_nonce('wp_rest'),
+            ]) . ';';
+
+            // Prefer the in-dashboard pricing route. It lives on a submenu page registered
+            // with 'manage_options' (see bpivbAdminMenu), so users without that capability
+            // cannot open it — they get the public product pricing page instead.
+            $editor_script_data .= 'var BPIVB_PRICING = ' . wp_json_encode([
+                'dashboard' => current_user_can('manage_options')
+                    ? admin_url('edit.php?post_type=bpivb&page=Image_viewer_block#/pricing')
+                    : '',
+                'external'  => 'https://bplugins.com/products/image-viewer/pricing',
             ]) . ';';
 
             wp_add_inline_script('bpivb-image-viewer-directory-editor-script', $editor_script_data, 'before');
@@ -171,8 +180,7 @@ if (! class_exists('bpivbBlock')) {
 
         public function bpivbFrontendScript()
         {
-            $view_script_data = 'var bpivbPipecheck = ' . wp_json_encode(bpivbIsPremium()) . ';';
-            $view_script_data .= 'var BPIVB_REST = ' . wp_json_encode([
+            $view_script_data = 'var BPIVB_REST = ' . wp_json_encode([
                 'root'  => esc_url_raw(rest_url()),
                 'nonce' => wp_create_nonce('wp_rest'),
             ]) . ';';
@@ -183,6 +191,28 @@ if (! class_exists('bpivbBlock')) {
         public function onInit()
         {
             register_block_type(__DIR__ . '/build');
+        }
+
+        /**
+         * Version the block's stylesheets against the build.
+         *
+         * block.json declares no "version", so WordPress versions the block's styles
+         * with the WordPress version — static across rebuilds. index.js busts from the
+         * content hash in index.asset.php, so the editor could run new markup against
+         * a stale cached stylesheet.
+         *
+         * @return void
+         */
+        public function pinBlockStyleVersions()
+        {
+            $handles = ['bpivb-image-viewer-directory-editor-style', 'bpivb-image-viewer-directory-style'];
+            $styles  = wp_styles();
+
+            foreach ($handles as $handle) {
+                if (isset($styles->registered[$handle])) {
+                    $styles->registered[$handle]->ver = BPIVB_PLUGIN_VERSION;
+                }
+            }
         }
     }
 

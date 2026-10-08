@@ -29,11 +29,9 @@ if( !class_exists( 'bpivbAdminMenu' ) ) {
 		public function renderDashboardPage(){?>
         <div id='bpivbDashboard' data-info='<?php echo esc_attr( wp_json_encode( [
                  'version'   => BPIVB_PLUGIN_VERSION,
-                 'isPremium' => bpivbIsPremium(),
-                 'hasPro'    => BPIVB_HAS_PRO,
                  'adminUrl'  => admin_url(),
-                 'licenseActiveNonce' => wp_create_nonce('bpivb_license_activation' ),
-                 'upgradeUrl' =>!bpivbIsPremium() && function_exists('fs_get_upgrade_url') ? fs_get_upgrade_url() : '',
+                 'deleteDataOnUninstall' => bpivbOptions::deleteDataOnUninstall(),
+                 'uninstallNonce' => wp_create_nonce( bpivbOptions::NONCE_ACTION ),
                   ] ) ); ?>' >
         </div>
 		<?php
