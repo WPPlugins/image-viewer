@@ -10,8 +10,29 @@ if( !class_exists( 'bpivbAdminMenu' ) ) {
     //constructor
 		public function __construct() {
 			add_action( 'admin_menu', [ $this, 'bpivb_AdminMenu_Create' ] );
+			add_action( 'admin_head', [ $this, 'bpivb_highlightHelpDemoMenu' ] );
 		}
 
+
+		/**
+		 * Color the "Help & Demos" submenu link so it stands out in the sidebar, the same
+		 * treatment Image Gallery and Testimonials Block give theirs. One inline <style>
+		 * since the sidebar persists across every admin screen.
+		 */
+		function bpivb_highlightHelpDemoMenu() { ?>
+			<style>
+				#adminmenu a[href*="page=image_viewer_block"],
+				#adminmenu a[href*="page=image_viewer_block"] *,
+				#adminmenu a[href*="page=image_viewer_block"]:hover,
+				#adminmenu a[href*="page=image_viewer_block"]:hover *,
+				#adminmenu a[href*="page=image_viewer_block"]:focus,
+				#adminmenu a[href*="page=image_viewer_block"]:focus *,
+				#adminmenu li.current a[href*="page=image_viewer_block"],
+				#adminmenu li.current a[href*="page=image_viewer_block"] * {
+					color: #f18500 !important;
+				}
+			</style>
+		<?php }
 
     //admin menu and submenu create function
     public function bpivb_AdminMenu_Create() {
@@ -20,7 +41,7 @@ if( !class_exists( 'bpivbAdminMenu' ) ) {
             __('Help - bPlugins', 'image-viewer'),
             __('Help And Demo', 'image-viewer'),
             'manage_options',
-            'Image_viewer_block',
+            'image_viewer_block',
             [$this, 'renderDashboardPage']
           );
 		}
