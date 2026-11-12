@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, image zoom, image map, photo viewer, gutenberg block
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -15,7 +15,7 @@ A free Gutenberg block to display images with zoom, magnify, clickable image map
 
 All In One Image Viewer is a completely free WordPress Image Viewer Plugin designed for Gutenberg. It helps you create interactive image experiences using Image Zoom, Image Magnifier, Image Map, and Image Rotation (360° panorama).
 
-Whether you run an eCommerce store, photography portfolio, real estate website, educational platform, art galleries, media website, agency, or business website, this plugin makes it easy to display images more engagingly and interactively.
+Whether you run an eCommerce store, photography portfolio, real estate website, educational platform, art gallery, media website, agency, or business website, this plugin makes it easy to display images more engagingly and interactively.
 
 Every feature is included for free. There is no pro version, no locked styles, and no upsells.
 
@@ -24,7 +24,7 @@ Every feature is included for free. There is no pro version, no locked styles, a
 
 ### Key Features
 
-- **Four Image Viewer Modes**: Choose from Zoom, Magnify, Map, and Pano/Rotation viewer modes to display images in the most suitable way for your content.
+- **Four Image Viewer Modes**: Choose from Zoom, Magnify, Map, and Pano/Rotation viewer modes to display images most suitably for your content.
 
 - **Zoom Viewer with Full Controls**:  Enable or disable Pan, Zoom, X-Axis, and Y-Axis, set Start Scale, and control Zoom Step for precise image inspection.
 
@@ -153,11 +153,11 @@ Yes, you can change block settings from the Gutenberg block editor's right sideb
 
 = How many times can I reuse a block? =
 
-You can use unlimited times as you want.
+You can reuse it as many times as you want.
 
 = Does this block require any coding knowledge? =
 
-No, this block is beginner-friendly and does not require any coding knowledge to use.
+No, this block is beginner-friendly and requires no coding knowledge.
 
 == Screenshots ==
 
@@ -171,11 +171,14 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 
 == Changelog ==
 
+= 1.1.1 – 25 October 2026 =
+* Security: The panorama image proxy now only serves images the block itself references (signed requests); hardened block CSS output.
+
 = 1.1.0 – 13 October 2026 =
 * Update: Freemius SDK updated to 2.13.5.
 * Fix: After activating the plugin, the page no longer says you are not allowed to access it. The Freemius opt-in now opens first, then the first page of the plugin.
-* **Fixed: the 360° panorama showed nothing to visitors.** The viewer fetched its image through a REST proxy whose permission check is `current_user_can('upload_files')`, so on a published page every logged-out visitor got a 401 back and the panorama never appeared — it only ever worked for the editor who built it. The proxy exists to get around CORS, which an image from your own media library does not need, so those now go straight to the viewer. A genuinely cross-origin image still uses the proxy, and if that request is refused the viewer now tries the image directly instead of showing an empty box.
-* **Fixed: the bundled 360° panorama tour section was blank.** Its inline placeholder could not pass the proxy at all — the proxy rejects anything that is not an http(s) URL, and does not accept SVG. With the change above it renders immediately.
+* **Fixed: the 360° panorama showed nothing to visitors.** The viewer fetched its image through a REST proxy whose permission check is `current_user_can('upload_files')`, so on a published page every logged-out visitor got a 401 back, and the panorama never appeared — it only ever worked for the editor who built it. The proxy exists to get around CORS, which an image from your own media library does not need, so those now go straight to the viewer. A genuinely cross-origin image still uses the proxy, and if that request is refused the viewer now tries the image directly instead of showing an empty box.
+* **Fixed: the bundled 360° panorama tour section was blank.** Its inline placeholder could not pass the proxy at all — the proxy rejects anything that is not an http(s) URL, and does not accept SVG. With the change above, it renders immediately.
 * **Fixed: the panorama placeholder was almost all sky.** In an equirectangular image the horizon falls on the vertical middle, and the placeholder's hills sat well below it, so a visitor at eye level saw an empty blue field. It is now a two-layer ridge across the horizon, still seamless where the left and right edges meet.
 * Fixed: the panorama tour section had its control bar switched off, and sat at content width rather than using the room the section gives it.
 * **New — four ready-made sections, one per viewer type.** The block does four quite different things — Zoom, Magnify, Image Map and 360° Rotation — but arrives set to one of them, so most people never find the other three. Four patterns now ship under **Image Viewers** in the inserter: Product detail with zoom, Magnifier over fine detail, Interactive floor plan and 360° panorama tour.
@@ -280,7 +283,7 @@ No, this block is beginner-friendly and does not require any coding knowledge to
 * Added default image.
 
 = 1.0.1 - 29 June 2024 =
-* Changed plugin display name and block name, updated banner, and updated feature map.
+* Changed plugin display name, block name, updated banner, and updated feature map.
 
 = 1.0.0 =
 * Initial Release

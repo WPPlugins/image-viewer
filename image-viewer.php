@@ -2,7 +2,7 @@
 /**
  * Plugin Name: All In One Image Viewer
  * Description: Turn an image into an interactive viewer: zoom, magnify, image map and 360° panorama rotation.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -26,7 +26,7 @@ if ( function_exists( 'iv_fs' ) ) {
     // Local hosts carry a port (Studio serves on localhost:PORT), so an exact
     // 'localhost' comparison never matched and asset versions stayed frozen.
     $bpivb_is_local = (bool) preg_match( '/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', $bpivb_http_host );
-    define( 'BPIVB_PLUGIN_VERSION', $bpivb_is_local ? time() : '1.1.0' );
+    define( 'BPIVB_PLUGIN_VERSION', $bpivb_is_local ? time() : '1.1.1' );
     define('BPIVB_PLUGIN_PATH', plugin_dir_path(__FILE__));
     define('BPIVB_DIR', plugin_dir_url(__FILE__));
     define('BPIVB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');

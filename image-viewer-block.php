@@ -16,23 +16,32 @@ if (! class_exists('bpivbBlock')) {
                 register_rest_route('bpivb/v1', '/image-proxy', [
                     'methods'  => 'GET',
 
-                    /*
-                     * Public on purpose: the Pano viewer calls this proxy from the
-                     * published frontend to work around CORS on cross-origin images,
-                     * so it has to work for logged-out visitors, not just editors.
-                     * Gating it on upload_files made every visitor get a 401 and the
-                     * panorama silently render blank on every live page.
-                     *
-                     * Abuse is still bounded by what's below: scheme is restricted to
-                     * http/https, the fetch goes through wp_safe_remote_get() (blocks
-                     * requests to private/internal IPs), the response is only served
-                     * if its content-type matches the image mime whitelist, and a
-                     * successful fetch is cached for 12 hours per URL.
-                     */
-                    'permission_callback' => '__return_true',
+                    // Permission check (prevents public abuse).
+                    // Editors are trusted directly; everyone else — including logged-out
+                    // visitors viewing a panorama on the front end — must present the
+                    // signature render.php generated for that block's own image URL.
+                    // The endpoint used to be wide open ('__return_true') so it would
+                    // work for logged-out visitors, but that made it an open proxy
+                    // anyone could relay arbitrary http(s) URLs through.
+                    'permission_callback' => function ($request) {
+                        if (current_user_can('upload_files')) {
+                            return true;
+                        }
+
+                        // Runs before 'args' sanitization, so this is the raw query value,
+                        // which is exactly the string render.php signed.
+                        return bpivb_verify_proxy_signature(
+                            $request->get_param('url'),
+                            $request->get_param('sig')
+                        );
+                    },
 
                     //Strict URL validation before callback runs
                     'args' => [
+                        'sig' => [
+                            'required' => false,
+                            'sanitize_callback' => 'sanitize_text_field',
+                        ],
                         'url' => [
                             'required' => true,
                             'sanitize_callback' => 'esc_url_raw',
