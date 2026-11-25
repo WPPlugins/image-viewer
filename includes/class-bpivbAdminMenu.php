@@ -21,14 +21,14 @@ if( !class_exists( 'bpivbAdminMenu' ) ) {
 		 */
 		function bpivb_highlightHelpDemoMenu() { ?>
 			<style>
-				#adminmenu a[href*="page=image_viewer_block"],
-				#adminmenu a[href*="page=image_viewer_block"] *,
-				#adminmenu a[href*="page=image_viewer_block"]:hover,
-				#adminmenu a[href*="page=image_viewer_block"]:hover *,
-				#adminmenu a[href*="page=image_viewer_block"]:focus,
-				#adminmenu a[href*="page=image_viewer_block"]:focus *,
-				#adminmenu li.current a[href*="page=image_viewer_block"],
-				#adminmenu li.current a[href*="page=image_viewer_block"] * {
+				#adminmenu a[href$="page=image_viewer_block"],
+				#adminmenu a[href$="page=image_viewer_block"] *,
+				#adminmenu a[href$="page=image_viewer_block"]:hover,
+				#adminmenu a[href$="page=image_viewer_block"]:hover *,
+				#adminmenu a[href$="page=image_viewer_block"]:focus,
+				#adminmenu a[href$="page=image_viewer_block"]:focus *,
+				#adminmenu li.current a[href$="page=image_viewer_block"],
+				#adminmenu li.current a[href$="page=image_viewer_block"] * {
 					color: #f18500 !important;
 				}
 			</style>
