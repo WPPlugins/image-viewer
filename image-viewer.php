@@ -2,7 +2,7 @@
 /**
  * Plugin Name: All In One Image Viewer
  * Description: Turn an image into an interactive viewer: zoom, magnify, image map and 360° panorama rotation.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -19,14 +19,14 @@ if (!defined('ABSPATH')) { exit; }
 
 
 if ( function_exists( 'iv_fs' ) ) {
-    iv_fs()->set_basename( true, __FILE__ );
+    iv_fs()->set_basename( false, __FILE__ );
 } else {
     // Constant
     $bpivb_http_host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
     // Local hosts carry a port (Studio serves on localhost:PORT), so an exact
     // 'localhost' comparison never matched and asset versions stayed frozen.
     $bpivb_is_local = (bool) preg_match( '/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', $bpivb_http_host );
-    define( 'BPIVB_PLUGIN_VERSION', $bpivb_is_local ? time() : '1.1.2' );
+    define( 'BPIVB_PLUGIN_VERSION', $bpivb_is_local ? time() : '1.1.3' );
     define('BPIVB_PLUGIN_PATH', plugin_dir_path(__FILE__));
     define('BPIVB_DIR', plugin_dir_url(__FILE__));
     define('BPIVB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
@@ -57,7 +57,7 @@ if ( function_exists( 'iv_fs' ) ) {
                     ),
                 ];
 
-                $iv_fs = fs_dynamic_init($iv_fs_Config);
+                $iv_fs = fs_lite_dynamic_init($iv_fs_Config);
             }
             return $iv_fs;
         }
@@ -65,7 +65,7 @@ if ( function_exists( 'iv_fs' ) ) {
         iv_fs();
         // Show this plugin's own icon on the Freemius opt-in screen. Without it the SDK
         // looks inside its own folder and falls back to a grey plug.
-        iv_fs()->add_filter( 'plugin_icon', function () {
+        if ( method_exists( iv_fs(), 'add_filter' ) ) iv_fs()->add_filter( 'plugin_icon', function () {
             return wp_normalize_path( BPIVB_PLUGIN_PATH . 'assets/icon.svg' );
         } );
         do_action( 'iv_fs_loaded' );
@@ -112,7 +112,7 @@ if ( function_exists( 'iv_fs' ) ) {
 
         // The Freemius opt-in screen hides this plugin's menu until it is answered, so the page below
         // would say "not allowed". Let Freemius show its opt-in first; it opens the first page after.
-        if ( function_exists( 'iv_fs' ) && iv_fs()->is_activation_mode() ) {
+        if ( function_exists( 'iv_fs' ) && ( method_exists( iv_fs(), 'is_activation_mode' ) ? iv_fs()->is_activation_mode() : ( ! get_option( 'image-viewer-redirect', false ) || ( isset( $_GET['page'] ) && 'Image-viewer-opt-in' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) ) ) ) ) {
             return;
         }
 

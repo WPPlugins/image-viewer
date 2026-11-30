@@ -126,6 +126,10 @@ if ( ! class_exists( 'BPIVB_BFCM_Notice' ) ) {
 			} else {
 				$dir    = strtolower( dirname( $plugin_file ) );
 				$my_dir = $my_file ? strtolower( dirname( $my_file ) ) : '';
+				// Pro owners already paid: never put the discount on the Pro row.
+				if ( '-pro' === substr( $dir, -4 ) ) {
+					return $links;
+				}
 				if (
 					( $my_dir && $dir === $my_dir ) ||
 					false !== strpos( $dir, strtolower( $this->config['plugin_slug'] ) ) ||

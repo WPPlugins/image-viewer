@@ -18,6 +18,8 @@ if (! class_exists('bpivbPlugin')) {
             require_once BPIVB_PLUGIN_PATH . 'includes/class-shortCode.php';
             require_once BPIVB_PLUGIN_PATH . 'includes/class-bpivbOptions.php';
             require_once BPIVB_PLUGIN_PATH . 'includes/class-bpivbAdminMenu.php';
+            require_once BPIVB_PLUGIN_PATH . 'includes/Pricing.php';
+            new \BPIVB\Pricing();
         }
         //admin aer Style and js file load
         public function bpivb_AdminEnqueue_Scripts($screen)
