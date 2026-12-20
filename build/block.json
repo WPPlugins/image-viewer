@@ -4,7 +4,7 @@
   "name": "bpivb/image-viewer-directory",
   "title": "Image Viewer",
   "description": "Turn an image into an interactive viewer: zoom, magnify, image map and 360° panorama rotation.",
-  "category": "widgets",
+  "category": "imageviewerblocks",
   "keywords": [
     "image",
     "viewer",

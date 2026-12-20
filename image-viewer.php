@@ -1,15 +1,17 @@
 <?php
 /**
  * Plugin Name: All In One Image Viewer
+ * Plugin URI: https://bplugins.com/
  * Description: Turn an image into an interactive viewer: zoom, magnify, image map and 360° panorama rotation.
- * Version: 1.1.3
+ * Version: 1.1.4
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
- * Author URI: https://bplugins.com
- * License: GPLv3 or later
+ * Author URI: https://bplugins.com/
+ * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: image-viewer
+ *
  * @fs_premium_only /vendor/freemius
  * @fs_free_only /vendor/freemius-lite
  */
@@ -26,7 +28,7 @@ if ( function_exists( 'iv_fs' ) ) {
     // Local hosts carry a port (Studio serves on localhost:PORT), so an exact
     // 'localhost' comparison never matched and asset versions stayed frozen.
     $bpivb_is_local = (bool) preg_match( '/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', $bpivb_http_host );
-    define( 'BPIVB_PLUGIN_VERSION', $bpivb_is_local ? time() : '1.1.3' );
+    define( 'BPIVB_PLUGIN_VERSION', $bpivb_is_local ? time() : '1.1.4' );
     define('BPIVB_PLUGIN_PATH', plugin_dir_path(__FILE__));
     define('BPIVB_DIR', plugin_dir_url(__FILE__));
     define('BPIVB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
@@ -73,9 +75,14 @@ if ( function_exists( 'iv_fs' ) ) {
 
     // Main file logic
     require_once BPIVB_PLUGIN_PATH . 'includes/class-bpivbPlugin.php';
+    require_once __DIR__ . '/includes/plugin-links.php';
+    require_once __DIR__ . '/includes/block-category.php';
 
     // Ready-made sections for the inserter.
     require_once BPIVB_PLUGIN_PATH . 'includes/patterns.php';
+
+    // Black Friday sale: its facts, its submenu page, and its page container.
+    require_once BPIVB_PLUGIN_PATH . 'includes/admin/Deal.php';
 
     // Promotional notices (BFCM / Black Friday).
     require_once BPIVB_PLUGIN_PATH . 'includes/bfcm-notice.php';

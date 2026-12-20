@@ -15,14 +15,6 @@ if (! class_exists('bpivbBlock')) {
             add_action('rest_api_init', function () {
                 register_rest_route('bpivb/v1', '/image-proxy', [
                     'methods'  => 'GET',
-
-                    // Permission check (prevents public abuse).
-                    // Editors are trusted directly; everyone else — including logged-out
-                    // visitors viewing a panorama on the front end — must present the
-                    // signature render.php generated for that block's own image URL.
-                    // The endpoint used to be wide open ('__return_true') so it would
-                    // work for logged-out visitors, but that made it an open proxy
-                    // anyone could relay arbitrary http(s) URLs through.
                     'permission_callback' => function ($request) {
                         if (current_user_can('upload_files')) {
                             return true;
@@ -35,7 +27,6 @@ if (! class_exists('bpivbBlock')) {
                             $request->get_param('sig')
                         );
                     },
-
                     //Strict URL validation before callback runs
                     'args' => [
                         'sig' => [
@@ -81,18 +72,21 @@ if (! class_exists('bpivbBlock')) {
                             $body = $cached_data['body'];
                             $clean_type = $cached_data['type'];
                         } else {
-                            $response = wp_safe_remote_get($url);
+                            // Stop reading at 25 MB (a large panorama fits), plus one byte so a file
+                            // that was cut short can be told apart from one that just fits.
+                            $max_bytes = 25 * MB_IN_BYTES;
+                            $response  = wp_safe_remote_get($url, ['limit_response_size' => $max_bytes + 1]);
 
                             if (is_wp_error($response)) {
                                 return new WP_Error('fetch_failed', 'Failed to fetch image', ['status' => 500]);
                             }
-                        // !update
-                        // $body = wp_remote_retrieve_body($response);
-                        // $type = wp_remote_retrieve_header($response, 'content-type');
+
+                            if (strlen(wp_remote_retrieve_body($response)) > $max_bytes) {
+                                return new WP_Error('image_too_large', 'The image is larger than 25 MB.', ['status' => 413]);
+                            }
 
                             $body = wp_remote_retrieve_body($response);
                             $type = wp_remote_retrieve_header($response, 'content-type');
-                            
                             // Safe Image Mime Types Whitelist
                             $allowed_mime_types = [ 'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp' ];
                             $clean_type = '';
@@ -112,11 +106,9 @@ if (! class_exists('bpivbBlock')) {
                                 'type' => $clean_type
                             ], 12 * HOUR_IN_SECONDS);
                         }
-
                         //?method 2 rest_pre_serve_request filter use kore response send korteci
                         // Use $clean_type instead of raw $type in headers
                         add_filter('rest_pre_serve_request', function ($served, $result, $request, $server) use ($body, $clean_type) {
-
                             // WordPress way to send headers (no direct header())
                             $server->send_headers([
                                 'Content-Type'              => $clean_type, // Safely use the whitelisted MIME type
@@ -124,40 +116,13 @@ if (! class_exists('bpivbBlock')) {
                                 'Content-Length'            => strlen($body),
                                 'X-Content-Type-Options'    => 'nosniff',
                             ]);
-
-                            echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                            echo $body;
                             return true;
                         }, 10, 4);
-
-
                         return new WP_REST_Response(null, 200);
-
-
-                       //?method 3 WP_REST_Response use kore response send korteci but without JSON encoding, direct binary data output korteci
-                        // $http_code = wp_remote_retrieve_response_code($response);
-                        // Return raw binary response
-                        // $rest_response = new WP_REST_Response(null, $http_code);
-                        // $rest_response->set_headers([
-                        //     'Content-Type' => $type,
-                        //     'Content-Length' => strlen($body),
-                        //     'Cache-Control' => 'max-age=3600',
-                        // ]);
-
-                        // // Use filter to output binary data without JSON encoding
-                        // add_filter('rest_pre_serve_request', function ($served, $status, $response) use ($body) {
-                        //     if (!empty($body)) {
-                        //         echo $body;
-                        //         return true;
-                        //     }
-                        //     return $served;
-                        // }, 10, 3);
-
-                        // return $rest_response;
                     },
-
                 ]);
             });
-
         }
 
         public function enqueueBlockAssets()
@@ -209,16 +174,6 @@ if (! class_exists('bpivbBlock')) {
             register_block_type(__DIR__ . '/build');
         }
 
-        /**
-         * Version the block's stylesheets against the build.
-         *
-         * block.json declares no "version", so WordPress versions the block's styles
-         * with the WordPress version — static across rebuilds. index.js busts from the
-         * content hash in index.asset.php, so the editor could run new markup against
-         * a stale cached stylesheet.
-         *
-         * @return void
-         */
         public function pinBlockStyleVersions()
         {
             $handles = ['bpivb-image-viewer-directory-editor-style', 'bpivb-image-viewer-directory-style'];

@@ -26,11 +26,13 @@ if (! class_exists('bpivbPlugin')) {
         {
             global $pagenow;
             //Load CSS/JS for my  plugin’s  only just condition diye load hosche akne bptb_page_b-pricing-table-block sudu load hosche
-            if ('bpivb_page_image_viewer_block' === $screen) {
+            // The dashboard page and the sale page under it (its slug starts with the dashboard slug)
+            if (false !== strpos($screen, 'bpivb_page_image_viewer_block')) {
                 $dashboardAsset = $this->bpivb_AssetMeta('build/admin/dashboard.asset.php', ['react', 'react-dom', 'wp-components', 'wp-util']);
 
                 wp_enqueue_style('bpivb-admin-dashboard-style', BPIVB_DIR . 'build/admin/dashboard.css', [], $dashboardAsset['version']);
                 wp_enqueue_script('bpivb-admin-dashboard-script', BPIVB_DIR . 'build/admin/dashboard.js', $dashboardAsset['dependencies'], $dashboardAsset['version'], true);
+                wp_set_script_translations('bpivb-admin-dashboard-script', 'image-viewer', plugin_dir_path(dirname(__FILE__)) . 'languages');
             }
 
             //Load CSS/JS for post type list or edit page only when the post type matches 'bpivb'

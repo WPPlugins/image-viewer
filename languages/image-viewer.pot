@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: All In One Image Viewer 1.0.4\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/image-viewer\n"
+"Project-Id-Version: All In One Image Viewer 1.1.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/Image-viewer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-02-23T05:26:12+01:00\n"
+"POT-Creation-Date: 2026-12-02T05:38:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: image-viewer\n"
@@ -21,9 +21,15 @@ msgstr ""
 msgid "All In One Image Viewer"
 msgstr ""
 
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: image-viewer.php
+msgid "https://bplugins.com/"
+msgstr ""
+
 #. Description of the plugin
 #: image-viewer.php
-msgid "A powerful Gutenberg block plugin that lets you display images with advanced interactive features like zoom, magnify, map view, hotspots, and Comparison Slider."
+msgid "Turn an image into an interactive viewer: zoom, magnify, image map and 360° panorama rotation."
 msgstr ""
 
 #. Author of the plugin
@@ -31,17 +37,93 @@ msgstr ""
 msgid "bPlugins"
 msgstr ""
 
-#. Author URI of the plugin
-#: image-viewer.php
-msgid "https://bplugins.com"
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:94
+msgid "up to %d%%"
 msgstr ""
 
-#: includes/class-bpivbAdminMenu.php:20
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:96
+msgid "%d%%"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:123
+msgid "UP TO %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:125
+msgid "%d%% OFF"
+msgstr ""
+
+#: includes/admin/Deal.php:129
+msgid "Black Friday Deal"
+msgstr ""
+
+#: includes/admin/Deal.php:130
+msgid "Black Friday"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/bfcm-notice.php:582
+msgid "Black Friday Exclusive – Flat %s OFF!"
+msgstr ""
+
+#. translators: %s: Pro plugin name
+#: includes/bfcm-notice.php:594
+msgid "Bring your static images to life with interactive exploration. Upgrade to %s to unlock ultra-smooth pan & zoom, immersive 360° panorama rotation, deep image magnification, and clickable hotspots at our biggest discount ever!"
+msgstr ""
+
+#: includes/bfcm-notice.php:615
+msgid "Unlock PRO Features →"
+msgstr ""
+
+#: includes/bfcm-notice.php:617
+msgid "Dismiss notice"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/bfcm-notice.php:680
+#: includes/bfcm-notice.php:726
+msgid "Black Friday: %s OFF"
+msgstr ""
+
+#. translators: 1: Coupon code, 2: Last day of the sale, e.g. "December 7th".
+#: includes/bfcm-notice.php:736
+msgid "Use coupon code %1$s (Ends %2$s)."
+msgstr ""
+
+#: includes/bfcm-notice.php:743
+msgid "Claim Discount →"
+msgstr ""
+
+#: includes/bfcm-notice.php:746
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-bpivbAdminMenu.php:41
 msgid "Help - bPlugins"
 msgstr ""
 
-#: includes/class-bpivbAdminMenu.php:21
+#: includes/class-bpivbAdminMenu.php:42
 msgid "Help And Demo"
+msgstr ""
+
+#: includes/class-bpivbOptions.php:46
+msgid "Invalid security token."
+msgstr ""
+
+#: includes/class-bpivbOptions.php:50
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/class-bpivbOptions.php:60
+msgid "All plugin data will be deleted when uninstalled."
+msgstr ""
+
+#: includes/class-bpivbOptions.php:61
+msgid "Plugin data will be preserved when uninstalled."
 msgstr ""
 
 #: includes/class-shortCode.php:32
@@ -61,182 +143,543 @@ msgid "New Image viewer"
 msgstr ""
 
 #: includes/class-shortCode.php:36
-msgid "View Image viewer"
+msgid "All Image Viewer"
 msgstr ""
 
 #: includes/class-shortCode.php:37
-msgid "Search Image viewer"
+msgid "View Image viewer"
 msgstr ""
 
 #: includes/class-shortCode.php:38
+msgid "Search Image viewer"
+msgstr ""
+
+#: includes/class-shortCode.php:39
 msgid "Sorry, we couldn't find the Image viewers you are looking for."
 msgstr ""
 
-#: includes/class-shortCode.php:71
-#: build/admin-post.js:1
+#: includes/class-shortCode.php:62
+msgid "Shortcode"
+msgstr ""
+
+#: includes/class-shortCode.php:63
+msgid "Date"
+msgstr ""
+
+#: includes/class-shortCode.php:76
+#: build/admin-post.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: build/admin-post.js:1
+#: includes/class-shortCode.php:80
+msgid "Publish to make this shortcode work."
+msgstr ""
+
+#: includes/class-shortCode.php:92
+msgid "No Image Viewer ID given. Use [bpivb id=123]."
+msgstr ""
+
+#. translators: %d: the ID used in the shortcode.
+#: includes/class-shortCode.php:97
+msgid "No Image Viewer found with ID %d."
+msgstr ""
+
+#: includes/class-shortCode.php:103
+msgid "This Image Viewer is not published yet."
+msgstr ""
+
+#: includes/class-shortCode.php:112
+msgid "This Image Viewer has no viewer block to display."
+msgstr ""
+
+#: includes/patterns.php:276
+msgid "Image Viewers"
+msgstr ""
+
+#: includes/patterns.php:287
+msgid "Product detail with zoom"
+msgstr ""
+
+#: includes/patterns.php:288
+msgid "A zoomable image beside its description, for a product page or a plate that rewards a closer look."
+msgstr ""
+
+#: includes/patterns.php:295
+#: includes/patterns.php:330
+msgid "Survey readings, 2019 to 2026"
+msgstr ""
+
+#: includes/patterns.php:310
+msgid "Look closer"
+msgstr ""
+
+#: includes/patterns.php:311
+msgid "Scroll or pinch to zoom, then drag to move around. Everything stays sharp because nothing is being scaled up from a thumbnail."
+msgstr ""
+
+#: includes/patterns.php:312
+msgid "Replace the placeholder with your own photograph, drawing or plate."
+msgstr ""
+
+#: includes/patterns.php:320
+msgid "Magnifier over fine detail"
+msgstr ""
+
+#: includes/patterns.php:321
+msgid "A magnifying lens that follows the cursor, for artwork, fabric, maps or anything with detail worth inspecting."
+msgstr ""
+
+#: includes/patterns.php:324
+msgid "Move your cursor across the plate"
+msgstr ""
+
+#: includes/patterns.php:325
+msgid "The lens follows wherever you point. On a touchscreen, hold and drag."
+msgstr ""
+
+#: includes/patterns.php:341
+msgid "Interactive floor plan"
+msgstr ""
+
+#: includes/patterns.php:342
+msgid "A plan with four clickable areas, each linking somewhere. Works equally for a venue map, a diagram or a labelled photograph."
+msgstr ""
+
+#: includes/patterns.php:345
+msgid "Find your way around"
+msgstr ""
+
+#: includes/patterns.php:346
+msgid "Four areas, each linking to its own page. Drag any area in the editor to reposition it over your own image."
+msgstr ""
+
+#: includes/patterns.php:351
+msgid "Floor plan of the building"
+msgstr ""
+
+#: includes/patterns.php:355
+msgid "Studio"
+msgstr ""
+
+#: includes/patterns.php:356
+msgid "Workshop"
+msgstr ""
+
+#: includes/patterns.php:357
+msgid "Gallery"
+msgstr ""
+
+#: includes/patterns.php:358
+msgid "Café"
+msgstr ""
+
+#: includes/patterns.php:368
+msgid "360° panorama tour"
+msgstr ""
+
+#: includes/patterns.php:369
+msgid "A rotating 360° view that turns on its own until a visitor takes hold of it — for a room, a venue or a landscape."
+msgstr ""
+
+#: includes/patterns.php:372
+msgid "Have a look around"
+msgstr ""
+
+#: includes/patterns.php:373
+msgid "Drag to turn. It rotates by itself until you do."
+msgstr ""
+
+#: includes/patterns.php:380
+msgid "Panoramic view of the valley"
+msgstr ""
+
+#: includes/patterns.php:403
+msgid "image"
+msgstr ""
+
+#: includes/patterns.php:404
+msgid "image viewer"
+msgstr ""
+
+#: includes/patterns.php:405
+msgid "image viewers"
+msgstr ""
+
+#: includes/plugin-links.php:20
+msgid "Dashboard!"
+msgstr ""
+
+#: includes/plugin-links.php:35
+msgid "Docs"
+msgstr ""
+
+#: includes/plugin-links.php:36
+msgid "Support"
+msgstr ""
+
+#: includes/plugin-links.php:37
+msgid "Rate ★★★★★"
+msgstr ""
+
+#: includes/Pricing.php:26
+#: includes/Pricing.php:27
+msgid "Upgrade"
+msgstr ""
+
+#: build/admin-post.js
 msgid "Copied Successfully!"
 msgstr ""
 
-#: build/view.js:2
+#: build/admin/dashboard.js
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock 8 premium viewer styles, zoom and pan, before and after comparison, hotspots and more."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "8 Premium Image Viewer Styles"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "More looks for the way your image is shown"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Zoom & Pan Image Viewer"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Let visitors zoom in and move around the image"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Rotate, Flip & Adjust Images"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Turn, flip and adjust the image right in the viewer"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Before/After Image Comparison"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Compare two images with a simple slider"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Interactive Hotspot Annotations"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add clickable notes on top of the image"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Creative Image Masking Effects"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Show your image inside shapes and masks"
+msgstr ""
+
+#. translators: %s: Last day of the sale.
+#: build/admin/dashboard.js
+msgid "Sale ends %s. Prices are in USD."
+msgstr ""
+
+#: build/index.js
+msgid "Magnify Options"
+msgstr ""
+
+#: build/index.js
+msgid "Speed-(ms)"
+msgstr ""
+
+#: build/index.js
+msgid "TimeOut-(ms)"
+msgstr ""
+
+#: build/index.js
+msgid "Applies on the frontend only."
+msgstr ""
+
+#: build/index.js
+msgid "LensSize"
+msgstr ""
+
+#: build/index.js
+msgid "Final Width-(px)"
+msgstr ""
+
+#: build/index.js
+msgid "Final Height-(px)"
+msgstr ""
+
+#: build/index.js
+msgid "Leave both empty — the lens then measures the image's real on-screen size automatically. Set these only if the image is shown at a fixed pixel size."
+msgstr ""
+
+#: build/index.js
+msgid "Magnified Width-(px)"
+msgstr ""
+
+#: build/index.js
+msgid "Magnified Height-(px)"
+msgstr ""
+
+#: build/index.js
+msgid "Size of the zoomed-in image shown inside the lens."
+msgstr ""
+
+#: build/index.js
+msgid "Limit Bounds"
+msgstr ""
+
+#: build/index.js
+msgid "Stops the lens at the image edges. Turn off to let the lens reach the entire image, including the edges."
+msgstr ""
+
+#: build/index.js
+msgid "Shadow:"
+msgstr ""
+
+#: build/index.js
+msgid "Maps Options"
+msgstr ""
+
+#: build/index.js
+msgid "Show Map Area On Frontend"
+msgstr ""
+
+#: build/index.js
+msgid "Border :"
+msgstr ""
+
+#: build/index.js
+msgid "Map Color :"
+msgstr ""
+
+#: build/index.js
+msgid "Shape Type"
+msgstr ""
+
+#: build/index.js
+msgid "Changing the shape or type may need the Width/Height below adjusted to display correctly."
+msgstr ""
+
+#: build/index.js
+msgid "Link"
+msgstr ""
+
+#: build/index.js
+msgid "Open link in new tab"
+msgstr ""
+
+#: build/index.js
+msgid "Title"
+msgstr ""
+
+#: build/index.js
+msgid "Width (%)"
+msgstr ""
+
+#: build/index.js
+msgid "Percent of the image's own width/height — not pixels — so the hotspot stays aligned with the image at any screen size."
+msgstr ""
+
+#: build/index.js
+msgid "Height (%)"
+msgstr ""
+
+#: build/index.js
+msgid "Top (%)"
+msgstr ""
+
+#: build/index.js
+msgid "Left (%)"
+msgstr ""
+
+#: build/index.js
+msgid "Remove"
+msgstr ""
+
+#: build/index.js
+msgid "Add New Map"
+msgstr ""
+
+#: build/index.js
+msgid "Panorama Options"
+msgstr ""
+
+#: build/index.js
+msgid "Auto Rotate Speed:"
+msgstr ""
+
+#: build/index.js
+msgid "Negative values rotate the opposite direction."
+msgstr ""
+
+#: build/index.js
+msgid "Style Type "
+msgstr ""
+
+#: build/index.js
+msgid "Type :"
+msgstr ""
+
+#: build/index.js
+msgid "Image Source & Type"
+msgstr ""
+
+#: build/index.js
+msgid "Image:"
+msgstr ""
+
+#: build/index.js
+msgid "Enter Image URL"
+msgstr ""
+
+#: build/index.js
+msgid "Width:"
+msgstr ""
+
+#: build/index.js
+msgid "Height:"
+msgstr ""
+
+#: build/index.js
+msgid "Zoom Options"
+msgstr ""
+
+#: build/index.js
+msgid "Disable Pan"
+msgstr ""
+
+#: build/index.js
+msgid "Disable Zoom"
+msgstr ""
+
+#: build/index.js
+msgid "Disable X Axis"
+msgstr ""
+
+#: build/index.js
+msgid "Disable Y Axis"
+msgstr ""
+
+#: build/index.js
+msgid "Start Scale"
+msgstr ""
+
+#: build/index.js
+msgid "Step"
+msgstr ""
+
+#: build/index.js
+msgid "Contain"
+msgstr ""
+
+#: build/index.js
+msgid "Null: no panning limit. In Side: keeps the image fully inside the viewer. Out Side: keeps the viewer fully covered by the image (no empty space at the edges when zoomed)."
+msgstr ""
+
+#: build/index.js
+msgid "Add New Item"
+msgstr ""
+
+#: build/index.js
 msgid "General"
 msgstr ""
 
-#: build/view.js:2
+#: build/index.js
 msgid "Rectangle"
 msgstr ""
 
-#: build/view.js:2
+#: build/index.js
 msgid "Circle"
 msgstr ""
 
-#: build/view.js:2
+#: build/index.js
 msgid "Hexagon"
 msgstr ""
 
-#: build/view.js:2
+#: build/index.js
 msgid "Octagon"
 msgstr ""
 
-#: build/view.js:2
-msgid "Before Img"
-msgstr ""
-
-#: build/view.js:2
-msgid "After Img"
-msgstr ""
-
-#: build/view.js:2
+#: build/index.js
 msgid "Null"
 msgstr ""
 
-#: build/view.js:2
+#: build/index.js
 msgid "In Side"
 msgstr ""
 
-#: build/view.js:2
+#: build/index.js
 msgid "Out Side"
 msgstr ""
 
-#: build/view.js:2
+#: build/index.js
 msgid "Zoom"
 msgstr ""
 
-#: build/view.js:2
+#: build/index.js
 msgid "Magnify"
 msgstr ""
 
-#: build/view.js:2
+#: build/index.js
 msgid "Map"
 msgstr ""
 
-#: build/view.js:2
+#: build/index.js
 msgid "Pano or Rotation"
 msgstr ""
 
-#: build/view.js:2
-msgid "Transform Image"
-msgstr ""
-
-#: build/view.js:2
-msgid "Masking"
-msgstr ""
-
-#: build/view.js:2
-msgid "Image Comparison Slider"
-msgstr ""
-
-#: build/view.js:2
-msgid "Image Viewport"
-msgstr ""
-
-#: build/view.js:2
-msgid "Multi Image Overlay"
-msgstr ""
-
-#: build/view.js:2
-msgid "Hotspot Annotations"
-msgstr ""
-
-#: build/view.js:2
-msgid "Zoom & Pan Viewer"
-msgstr ""
-
-#: build/view.js:2
-msgid "Image Aspect Ratio"
-msgstr ""
-
-#: build/view.js:2
-msgid "Star"
-msgstr ""
-
-#: build/view.js:2
-msgid "Diamond"
-msgstr ""
-
-#: build/view.js:2
-msgid "Desktop"
-msgstr ""
-
-#: build/view.js:2
-msgid "Tablet"
-msgstr ""
-
-#: build/view.js:2
-msgid "Mobile"
-msgstr ""
-
-#: build/view.js:2
-msgid "Default"
-msgstr ""
-
-#: build/view.js:2
-msgid "FlipX"
-msgstr ""
-
-#: build/view.js:2
-msgid "FlipY"
-msgstr ""
-
-#: build/block.json
+#: src/block.json
 msgctxt "block title"
 msgid "Image Viewer"
 msgstr ""
 
-#: build/block.json
+#: src/block.json
 msgctxt "block description"
-msgid "A powerful Gutenberg block plugin that lets you display images with advanced interactive features like zoom, magnify, map view, hotspots, and Comparison Slider."
+msgid "Turn an image into an interactive viewer: zoom, magnify, image map and 360° panorama rotation."
 msgstr ""
 
-#: build/block.json
+#: src/block.json
 msgctxt "block keyword"
 msgid "image"
 msgstr ""
 
-#: build/block.json
+#: src/block.json
 msgctxt "block keyword"
 msgid "viewer"
 msgstr ""
 
-#: build/block.json
+#: src/block.json
 msgctxt "block keyword"
 msgid "block"
 msgstr ""
 
-#: build/block.json
+#: src/block.json
 msgctxt "block keyword"
-msgid "hotspot"
+msgid "zoom"
 msgstr ""
 
-#: build/block.json
+#: src/block.json
 msgctxt "block keyword"
 msgid "magnify"
 msgstr ""
 
-#: build/block.json
+#: src/block.json
 msgctxt "block keyword"
 msgid "map"
+msgstr ""
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "panorama"
 msgstr ""
